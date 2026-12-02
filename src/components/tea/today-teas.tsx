@@ -212,12 +212,13 @@ export function TodayTeaBar({
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: fromTop ? -10 : 10 }}
           className={cn(
-            "pointer-events-auto flex max-w-full flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-today/40 bg-card/90 shadow-[0_8px_24px_-12px_rgb(0_0_0/0.25)] backdrop-blur-md",
-            large ? "gap-2.5 px-4 py-3" : "px-2.5 py-2",
+            // 차가 많아도 한 줄로: 넘치면 이름을 말줄임 (전체 화면 글자는 화면 너비에 맞춰 줄었다 늘었다)
+            "pointer-events-auto flex min-w-0 max-w-full flex-nowrap items-center gap-1.5 overflow-hidden rounded-2xl border border-today/40 bg-card/90 shadow-[0_8px_24px_-12px_rgb(0_0_0/0.25)] backdrop-blur-md",
+            large ? "gap-2 px-3 py-2 text-[clamp(0.8125rem,1vw,1.0625rem)]" : "px-2.5 py-2 text-xs",
           )}
         >
-          <span className={cn("flex items-center gap-1 font-semibold text-today", large ? "text-lg" : "text-xs")}>
-            <Star className={cn("fill-today", large ? "size-5" : "size-3.5")} />
+          <span className="flex shrink-0 items-center gap-1 font-semibold whitespace-nowrap text-today">
+            <Star className={cn("shrink-0 fill-today", large ? "size-[1.15em]" : "size-3.5")} />
             오늘의 차
           </span>
           {teas.map((t, i) => (
@@ -227,25 +228,27 @@ export function TodayTeaBar({
               onClick={() => onOpen(t.id)}
               onPointerEnter={() => onHover(t.id)}
               onPointerLeave={() => onHover(null)}
+              title={t.name_zh ? `${t.name_zh} ${t.name_ko}` : t.name_ko}
               className={cn(
-                "flex items-center gap-1.5 rounded-full border bg-card transition hover:border-today hover:bg-today/10",
-                large ? "py-1 pr-3 pl-1 text-lg" : "py-0.5 pr-2 pl-0.5 text-xs",
+                "flex min-w-0 items-center gap-1.5 rounded-full border bg-card whitespace-nowrap transition hover:border-today hover:bg-today/10",
+                large ? "py-[0.2em] pr-[0.7em] pl-[0.2em]" : "py-0.5 pr-2 pl-0.5",
               )}
             >
               <span
-                className={cn("grid place-items-center rounded-full font-bold text-white", large ? "size-7 text-sm" : "size-5 text-[11px]")}
+                className={cn("grid shrink-0 place-items-center rounded-full font-bold text-white", large ? "size-[1.6em] text-[0.8em]" : "size-5 text-[11px]")}
                 style={{ background: CATEGORY_META[t.category].color }}
               >
                 {i + 1}
               </span>
-              <span className="font-zh font-semibold">{t.name_zh || t.name_ko}</span>
-              {t.name_zh && <span className="text-muted-foreground">{t.name_ko}</span>}
+              <span className="min-w-0 truncate font-zh font-semibold">{t.name_zh || t.name_ko}</span>
+              {/* 자리가 모자라면 한국어 이름부터 줄어듦 */}
+              {t.name_zh && <span className="min-w-0 shrink-[4] truncate text-muted-foreground">{t.name_ko}</span>}
             </button>
           ))}
-          <Button size={large ? "icon" : "icon-xs"} variant="ghost" onClick={onEdit} aria-label="오늘의 차 고치기">
+          <Button size={large ? "icon-sm" : "icon-xs"} variant="ghost" className="shrink-0" onClick={onEdit} aria-label="오늘의 차 고치기">
             <Pencil />
           </Button>
-          <Button size={large ? "icon" : "icon-xs"} variant="ghost" onClick={onHide} aria-label="오늘의 차 숨기기" title="지도에서 숨기기">
+          <Button size={large ? "icon-sm" : "icon-xs"} variant="ghost" className="shrink-0" onClick={onHide} aria-label="오늘의 차 숨기기" title="지도에서 숨기기">
             <EyeOff />
           </Button>
         </motion.div>
