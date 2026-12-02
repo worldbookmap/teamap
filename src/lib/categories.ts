@@ -30,7 +30,7 @@ export const CATEGORY_META: Record<
     desc: "경발효차. 민황(悶黃) 공정으로 노란 잎과 노란 탕색, 부드러운 맛을 냅니다.",
   },
   oolong: {
-    ko: "청차(우롱차)",
+    ko: "청차",
     zh: "青茶",
     hanja: "靑茶",
     color: "#3f7f74",
