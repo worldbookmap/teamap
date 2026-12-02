@@ -214,7 +214,17 @@ export function TodayTeaBar({
           className={cn(
             // 차가 많아도 한 줄로: 넘치면 이름을 말줄임 (전체 화면 글자는 화면 너비에 맞춰 줄었다 늘었다)
             "pointer-events-auto flex min-w-0 max-w-full flex-nowrap items-center gap-1.5 overflow-hidden rounded-2xl border border-today/40 bg-card/90 shadow-[0_8px_24px_-12px_rgb(0_0_0/0.25)] backdrop-blur-md",
-            large ? "gap-2 px-3 py-2 text-[clamp(0.8125rem,1vw,1.0625rem)]" : "px-2.5 py-2 text-xs",
+            large
+              ? cn(
+                  "gap-2 px-3 py-2",
+                  // 고른 차가 많을수록 글자를 조금씩 줄여 이름이 잘리지 않게
+                  teas.length <= 4
+                    ? "text-[clamp(0.8125rem,1vw,1.0625rem)]"
+                    : teas.length <= 7
+                      ? "text-[clamp(0.75rem,0.85vw,0.9375rem)]"
+                      : "text-[clamp(0.6875rem,0.75vw,0.875rem)]",
+                )
+              : "px-2.5 py-2 text-xs",
           )}
         >
           <span className="flex shrink-0 items-center gap-1 font-semibold whitespace-nowrap text-today">
@@ -240,9 +250,8 @@ export function TodayTeaBar({
               >
                 {i + 1}
               </span>
-              <span className="min-w-0 truncate font-zh font-semibold">{t.name_zh || t.name_ko}</span>
-              {/* 자리가 모자라면 한국어 이름부터 줄어듦 */}
-              {t.name_zh && <span className="min-w-0 shrink-[4] truncate text-muted-foreground">{t.name_ko}</span>}
+              {/* 한국어 이름만. 모자라도 두 글자는 남기고 나머지는 말줄임 (번호만 남지 않게) */}
+              <span className="min-w-[2em] truncate font-semibold">{t.name_ko}</span>
             </button>
           ))}
           <Button size={large ? "icon-sm" : "icon-xs"} variant="ghost" className="shrink-0" onClick={onEdit} aria-label="오늘의 차 고치기">
