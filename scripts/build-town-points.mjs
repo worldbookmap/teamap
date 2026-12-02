@@ -7,7 +7,7 @@
 //   출력: public/towns/{현}.json = [[코드, 이름, 경도?, 위도?], …], public/towns/_index.json (전체 검색용)
 import fs from "node:fs/promises";
 import path from "node:path";
-import { geoContains } from "d3-geo";
+import { geoContains, geoDistance } from "d3-geo";
 import { feature } from "topojson-client";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
@@ -84,6 +84,15 @@ async function countyShape(code) {
   return shapeCache.get(parent).find((f) => f.properties.adcode === code) ?? null;
 }
 
+/** 점에서 현 경계선까지 가장 가까운 꼭짓점 거리 (km, 대략) */
+function distanceToShapeKm(shape, pt) {
+  const g = shape.geometry;
+  const polys = g.type === "Polygon" ? [g.coordinates] : g.coordinates;
+  let min = Infinity;
+  for (const poly of polys) for (const ring of poly) for (const q of ring) min = Math.min(min, geoDistance(pt, q) * 6371);
+  return min;
+}
+
 const countyFiles = (await fs.readdir(TOWNS)).filter((f) => /^\d{6}\.json$/.test(f));
 const provinces = Object.entries(regions).filter(([, r]) => r.l === "province");
 
@@ -108,6 +117,11 @@ for (const [pcode, prov] of provinces) {
 
   let pLocated = 0;
   let pTotal = 0;
+  // 1차: 이름이 같고 현 경계 안에 있는 지점. 2차: 지도 경계는 단순화돼 있어 강가 진 소재지가 살짝 밖으로
+  // 나가기도 하므로 (운현 漫湾镇 등), 아직 아무 데도 쓰이지 않은 지점 가운데 경계에서 NEAR_KM 안의 가장 가까운 것
+  const NEAR_KM = 2;
+  const used = new Set();
+  const work = [];
   for (const file of counties) {
     const county = file.replace(".json", "");
     const towns = JSON.parse(await fs.readFile(path.join(TOWNS, file), "utf8"));
@@ -118,13 +132,33 @@ for (const [pcode, prov] of provinces) {
       const candidates = [...(byName.get(name) ?? []), ...(byCore.get(core(name)) ?? [])];
       const hit = shape ? candidates.find((p) => geoContains(shape, [p.lng, p.lat])) : null;
       if (!hit) return [code, name];
-      located++;
-      pLocated++;
+      used.add(hit);
       return [code, name, Math.round(hit.lng * 1e4) / 1e4, Math.round(hit.lat * 1e4) / 1e4];
     });
-    await fs.writeFile(path.join(TOWNS, file), JSON.stringify(out));
-    index.push(...out);
+    work.push({ file, shape, towns: out });
   }
+  for (const { shape, towns } of work) {
+    if (!shape) continue;
+    towns.forEach((t, i) => {
+      if (t.length > 2) return;
+      const [code, name] = t;
+      const candidates = [...(byName.get(name) ?? []), ...(byCore.get(core(name)) ?? [])].filter((p) => !used.has(p));
+      let best = null;
+      for (const p of candidates) {
+        const d = distanceToShapeKm(shape, [p.lng, p.lat]);
+        if (d <= NEAR_KM && (!best || d < best.d)) best = { p, d };
+      }
+      if (!best) return;
+      used.add(best.p);
+      towns[i] = [code, name, Math.round(best.p.lng * 1e4) / 1e4, Math.round(best.p.lat * 1e4) / 1e4];
+    });
+  }
+  for (const { file, towns } of work) {
+    pLocated += towns.filter((t) => t.length > 2).length;
+    await fs.writeFile(path.join(TOWNS, file), JSON.stringify(towns));
+    index.push(...towns);
+  }
+  located += pLocated;
   console.log(`${prov.n}: OSM ${points.length}곳, 향·진 ${pTotal}곳 중 ${pLocated}곳 위치 (${Math.round((pLocated / pTotal) * 100)}%)`);
 }
 
