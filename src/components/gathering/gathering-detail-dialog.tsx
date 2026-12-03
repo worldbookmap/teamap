@@ -130,7 +130,10 @@ function Detail({
                         </span>
                       </span>
                       <span className="min-w-0 flex-1 space-y-0.5">
-                        <span className="font-zh block truncate font-semibold">{teaLabel(t.tea, byId)}</span>
+                        <span className="block truncate font-semibold">
+                          <span className="font-zh">{teaLabel(t.tea, byId)}</span>
+                          {t.note && <span className="ml-1 text-sm font-medium text-seal">{t.note}</span>}
+                        </span>
                         <span className="flex items-center gap-1.5">
                           {t.tea.name_ko && <span className="truncate text-xs text-muted-foreground">{t.tea.name_ko}</span>}
                           <CategoryBadge category={t.tea.category} className="shrink-0 px-1.5 py-0 text-[10px]" />

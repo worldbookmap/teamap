@@ -260,16 +260,34 @@ function TeaPicker({
       .sort((a, b) => score(a) - score(b))
       .slice(0, 8);
   }, [q, teas, conv, value, byId]);
+  // ‘백앵산 고수차 2006년산’처럼 차 이름 뒤에 말을 붙여 쓰면: 앞부분이 맞는 차를 고르고 나머지는 덧붙임으로
+  const split = useMemo(() => {
+    const words = q.split(/\s+/);
+    for (let n = words.length - 1; n >= 1; n--) {
+      const head = words.slice(0, n).join(" ");
+      const lower = head.toLowerCase();
+      const tea = teas.find((t) =>
+        [t.name_ko, t.name_zh, t.name_zh_trad, teaLabel(t, byId)].some((x) => x && x.toLowerCase() === lower),
+      );
+      if (tea) return { tea, note: words.slice(n).join(" ") };
+    }
+    return null;
+  }, [q, teas, byId]);
   const exact = results.some((t) => [t.name_ko, t.name_zh, t.name_zh_trad].includes(q));
-  const options = [...results.map((t) => ({ tea: t })), ...(q && !exact ? [{ tea: null }] : [])];
+  const options: { tea: Tea | null; note?: string }[] = [
+    ...(split ? [split] : []),
+    ...results.filter((t) => t.id !== split?.tea.id).map((t) => ({ tea: t })),
+    ...(q && !exact ? [{ tea: null }] : []),
+  ];
   const cur = Math.min(active, Math.max(options.length - 1, 0));
 
-  const add = (tea: Tea | null) => {
-    onChange([...value, tea ? { tea_id: tea.id, name: teaLabel(tea, byId) } : { tea_id: null, name: q }]);
+  const add = (tea: Tea | null, note?: string) => {
+    onChange([...value, tea ? { tea_id: tea.id, name: teaLabel(tea, byId), ...(note ? { note } : {}) } : { tea_id: null, name: q }]);
     setKeys((k) => [...k, crypto.randomUUID()]);
     setQuery("");
     setActive(0);
   };
+  const setNote = (i: number, note: string) => onChange(value.map((v, j) => (j === i ? { ...v, note } : v)));
   const removeAt = (i: number) => {
     onChange(value.filter((_, j) => j !== i));
     setKeys((k) => k.filter((_, j) => j !== i));
@@ -319,6 +337,20 @@ function TeaPicker({
                   <span className="block truncate text-[11px] text-muted-foreground">
                     {tea ? `${tea.name_ko} · ${CATEGORY_META[tea.category].ko}` : "등록되지 않은 차 (이름만)"}
                   </span>
+                  {tea && (
+                    <input
+                      value={v.note ?? ""}
+                      maxLength={100}
+                      placeholder="덧붙일 말 (예: 2006년산)"
+                      aria-label="덧붙일 말"
+                      onChange={(e) => setNote(i, e.target.value)}
+                      onPointerDown={(e) => e.stopPropagation()}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") e.preventDefault();
+                      }}
+                      className="mt-1 h-6 w-full cursor-text rounded border border-transparent bg-muted/60 px-1.5 text-xs outline-none placeholder:text-muted-foreground/70 focus:border-ring focus:bg-background"
+                    />
+                  )}
                 </span>
                 <button
                   type="button"
@@ -348,7 +380,7 @@ function TeaPicker({
             if (e.nativeEvent.isComposing) return;
             if (e.key === "ArrowDown") setActive((i) => Math.min(i + 1, options.length - 1));
             else if (e.key === "ArrowUp") setActive((i) => Math.max(i - 1, 0));
-            else if (e.key === "Enter" && options[cur]) add(options[cur].tea);
+            else if (e.key === "Enter" && options[cur]) add(options[cur].tea, options[cur].note);
             else if (e.key === "Enter") {
               // 빈 칸에서 Enter 로 폼이 제출되지 않게
             } else return;
@@ -364,16 +396,19 @@ function TeaPicker({
         >
           {options.map((o, i) =>
             o.tea ? (
-              <li key={o.tea.id}>
+              <li key={o.note ? `${o.tea.id}+note` : o.tea.id}>
                 <button
                   type="button"
                   onMouseEnter={() => setActive(i)}
-                  onClick={() => add(o.tea)}
+                  onClick={() => add(o.tea, o.note)}
                   className={cn("flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-left", i === cur && "bg-muted")}
                 >
                   <TeaThumb tea={o.tea} className="size-8 shrink-0 rounded-md text-[7px]" />
                   <span className="min-w-0 flex-1">
-                    <span className="font-zh block truncate text-sm font-medium">{teaLabel(o.tea, byId)}</span>
+                    <span className="block truncate text-sm font-medium">
+                      <span className="font-zh">{teaLabel(o.tea, byId)}</span>
+                      {o.note && <span className="ml-1 text-seal">+ {o.note}</span>}
+                    </span>
                     <span className="block truncate text-xs text-muted-foreground">
                       {o.tea.name_ko}
                       {o.tea.maker && <span className="font-zh"> · {o.tea.maker}</span>}

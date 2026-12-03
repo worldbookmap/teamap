@@ -62,7 +62,10 @@ export function GatheringsView({
         g.place,
         g.note,
         kindLabel(g, ordinals.get(g.id)),
-        ...resolveTeas(g, byId).flatMap((t) => (t.tea ? [teaLabel(t.tea, byId), t.tea.name_ko, t.tea.name_zh_trad] : [t.name])),
+        ...resolveTeas(g, byId).flatMap((t) => [
+          ...(t.tea ? [teaLabel(t.tea, byId), t.tea.name_ko, t.tea.name_zh_trad] : [t.name]),
+          t.note ?? "",
+        ]),
       ]
         .join(" ")
         .toLowerCase();
@@ -302,7 +305,10 @@ function GatheringCard({
                     className="size-1.5 shrink-0 rounded-full"
                     style={{ background: t.tea ? CATEGORY_META[t.tea.category].color : "var(--muted-foreground)" }}
                   />
-                  <span className={cn("truncate", t.tea && "font-zh")}>{t.tea ? teaLabel(t.tea, byId) : t.name}</span>
+                  <span className={cn("truncate", t.tea && "font-zh")}>
+                    {t.tea ? teaLabel(t.tea, byId) : t.name}
+                    {t.tea && t.note && <span className="font-sans text-muted-foreground"> {t.note}</span>}
+                  </span>
                 </li>
               ))}
               {teas.length > (featured ? 8 : 4) && (

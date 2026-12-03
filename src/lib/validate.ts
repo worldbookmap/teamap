@@ -235,7 +235,8 @@ export function parseGatheringInput(
         const t = v as Record<string, unknown>;
         const tea_id = str(t.tea_id, 64) || null;
         const name = str(t.name, 200);
-        return tea_id || name ? { tea_id, name } : null;
+        const note = str(t.note, 100);
+        return tea_id || name ? { tea_id, name, ...(note ? { note } : {}) } : null;
       })
       .filter((t): t is GatheringTea => !!t)
       .slice(0, 100);

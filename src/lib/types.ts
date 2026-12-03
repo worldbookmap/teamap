@@ -100,6 +100,8 @@ export type GatheringKind = (typeof GATHERING_KINDS)[number];
 export interface GatheringTea {
   tea_id: string | null;
   name: string;
+  /** 고른 차 뒤에 덧붙이는 말 (예: 2006년산). 연결된 차는 그대로 */
+  note?: string;
 }
 
 /** 티끌 모임 기록 */
