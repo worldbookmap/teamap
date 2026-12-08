@@ -1,12 +1,13 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { MapPin, MapPinPlus, Plus, Search, X } from "lucide-react";
+import { Home, MapPin, MapPinPlus, Mountain, Plus, Search, Waves, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { LANDMARK_KIND_KO, landmarkCounty, landmarkDetail, searchLandmarks, type Landmark } from "@/data/landmarks";
 import type { HanjaConverter } from "@/lib/hanja";
 import {
   childrenOf,
@@ -54,6 +55,14 @@ export function OriginPicker({
     if (o) onChange([...value, o]);
   };
 
+  /** 차 마을·차산을 고르면 그 현·구 산지 + 세부 산지(이름·위치)로 */
+  const addLandmark = (m: Landmark) => {
+    const o = makeOrigin(regions, conv, landmarkCounty(m));
+    if (!o) return;
+    o.detail = landmarkDetail(m);
+    if (!value.some((x) => originKey(x) === originKey(o))) onChange([...value, o]);
+  };
+
   const saveDetail = (detail: OriginDetail | null) => {
     if (!editing) return;
     const { index, origin } = editing;
@@ -70,6 +79,7 @@ export function OriginPicker({
   const canDetail = (o: TeaOrigin) => regions[o.adcode]?.k === 0 && o.level !== "province";
 
   const results = useMemo(() => searchRegions(search, query, (x) => conv.simplify(x)), [query, search, conv]);
+  const spots = useMemo(() => searchLandmarks(query, (x) => conv.simplify(x), 6), [query, conv]);
 
   const provinces = useMemo(() => childrenOf(regions, null), [regions]);
   const cities = useMemo(() => (prov ? childrenOf(regions, prov) : []), [regions, prov]);
@@ -144,11 +154,11 @@ export function OriginPicker({
         <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
         <Input
           className="pl-8"
-          placeholder="지역 검색 — 항주, 杭州, 무이산, 勐海…"
+          placeholder="지역·차 마을·차산 검색 — 항주, 杭州, 勐海, 노반장…"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
-        {results.length > 0 && (
+        {results.length + spots.length > 0 && (
           <ul className="absolute z-20 mt-1 max-h-64 w-full overflow-y-auto rounded-lg border bg-popover p-1 shadow-lg">
             {results.map((r) => (
               <li key={r.adcode}>
@@ -168,6 +178,32 @@ export function OriginPicker({
                 </button>
               </li>
             ))}
+            {spots.length > 0 && (
+              <li className="px-2 pt-2 pb-1 text-[10px] font-medium tracking-wider text-muted-foreground">차 마을·차산·호수 · 茶村名山</li>
+            )}
+            {spots.map((m) => {
+              const Icon = m.kind === "village" ? Home : m.kind === "lake" ? Waves : Mountain;
+              const county = landmarkCounty(m);
+              return (
+                <li key={`lm-${m.id}`}>
+                  <button
+                    type="button"
+                    className="flex w-full items-baseline gap-2 rounded-md px-2 py-1.5 text-left text-sm hover:bg-accent"
+                    onClick={() => {
+                      addLandmark(m);
+                      setQuery("");
+                    }}
+                  >
+                    <Icon className="size-3.5 shrink-0 translate-y-0.5 text-muted-foreground" />
+                    <span className="font-zh font-medium">{m.zh}</span>
+                    <span>{m.ko}</span>
+                    <span className="ml-auto truncate text-xs text-muted-foreground">
+                      {LANDMARK_KIND_KO[m.kind ?? "mountain"]} · {regions[county] ? fullName(regions, county, conv) : ""}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
           </ul>
         )}
       </div>

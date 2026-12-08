@@ -1,13 +1,14 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUp, Check, Loader2, MapPin, Trash2 } from "lucide-react";
+import { ArrowUp, Check, Home, Loader2, MapPin, Mountain, Trash2, Waves } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { CountyPinMap } from "@/components/map/county-pin-map";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, useUnsavedChanges } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { landmarksIn } from "@/data/landmarks";
 import type { HanjaConverter } from "@/lib/hanja";
 import type { RegionIndex } from "@/lib/regions";
 import { loadTowns, townPos, type Town } from "@/lib/towns";
@@ -106,6 +107,9 @@ function DetailForm({
     if (!koManual) setKo(conv.toHangul(nextZh));
   };
 
+  /** 이 현·구 안에 지도에 그려 둔 차 마을·차산·호수 */
+  const spots = useMemo(() => landmarksIn(origin.adcode), [origin.adcode]);
+
   const parentCode = regions[origin.adcode]?.p ?? null;
   const save = () => {
     if (!zh.trim() && !ko.trim() && !pos) return onSave(null);
@@ -191,6 +195,43 @@ function DetailForm({
           </motion.div>
         )}
       </AnimatePresence>
+
+      {spots.length > 0 && (
+        <div className="space-y-1.5">
+          <Label>
+            차 마을·차산 <span className="font-normal text-muted-foreground">{spots.length}곳</span>
+          </Label>
+          <ul className="flex flex-wrap gap-1">
+            {spots.map((m) => {
+              const Icon = m.kind === "village" ? Home : m.kind === "lake" ? Waves : Mountain;
+              const on = !town && zh === m.zh;
+              return (
+                <li key={m.id}>
+                  <button
+                    type="button"
+                    title={m.note}
+                    onClick={() => {
+                      setZh(m.zh);
+                      setKo(m.ko);
+                      setKoManual(m.ko !== conv.toHangul(m.zh));
+                      setTown(null);
+                      setPos({ lng: m.lng, lat: m.lat });
+                    }}
+                    className={cn(
+                      "flex items-center gap-1 rounded-full border px-2 py-0.5 text-sm hover:bg-accent",
+                      on && "border-primary bg-secondary",
+                    )}
+                  >
+                    {on ? <Check className="size-3.5 text-primary" /> : <Icon className="size-3.5 text-muted-foreground" />}
+                    <span className="font-zh">{m.zh}</span>
+                    <span className="text-xs text-muted-foreground">{m.ko}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
 
       <div className="space-y-1.5">
         <Label>

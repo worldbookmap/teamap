@@ -1,3 +1,5 @@
+import type { OriginDetail } from "@/lib/types";
+
 /**
  * 지도에 산 모양으로 그려 두는 이름난 차산 (kind: "lake" 면 호수, "village" 면 차 마을 집 모양).
  * path 는 [성, 시·현, 향·진] adcode — 그중 한 곳의 지도를 볼 때 표시합니다.
@@ -721,3 +723,18 @@ export function searchLandmarks(query: string, simplify: (s: string) => string, 
   }
   return [...starts, ...contains].slice(0, limit);
 }
+
+/** 차 마을·차산이 속한 현·구 (산지로 고를 때 이 구역의 세부 산지가 됨) */
+export const landmarkCounty = (m: Landmark) => m.path[2];
+
+/** 이 현·구 안의 차 마을·차산·호수 */
+export const landmarksIn = (county: string) => LANDMARKS.filter((m) => landmarkCounty(m) === county);
+
+/** 차 마을·차산을 세부 산지로: 이름과 지도 위치 */
+export const landmarkDetail = (m: Landmark): OriginDetail => ({
+  kind: "place",
+  name_zh: m.zh,
+  name_ko: m.ko,
+  lng: m.lng,
+  lat: m.lat,
+});
