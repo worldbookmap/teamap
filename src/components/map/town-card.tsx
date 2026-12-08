@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { MapPin, Plus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CATEGORY_META } from "@/lib/categories";
+import { LANDMARK_KIND_KO } from "@/data/landmarks";
 import type { HanjaConverter } from "@/lib/hanja";
 import { regionPath, type RegionIndex } from "@/lib/regions";
 import type { TownFocus } from "@/lib/towns";
@@ -59,8 +60,11 @@ export function TownCard({
           <div className="flex flex-wrap items-baseline gap-x-2">
             <span className="font-zh text-lg font-bold">{town.zh}</span>
             <span className="font-heading">{town.ko}</span>
-            <span className="rounded bg-muted px-1.5 py-px text-[10px] text-muted-foreground">향·진</span>
+            <span className="rounded bg-muted px-1.5 py-px text-[10px] text-muted-foreground">
+              {town.landmark ? LANDMARK_KIND_KO[town.landmark.kind] : "향·진"}
+            </span>
           </div>
+          {town.landmark?.note && <p className="mb-0.5 text-xs">{town.landmark.note}</p>}
           {regions && (
             <p className="text-xs text-muted-foreground">
               {path.map((c) => regions[c].n).join(" › ")}
@@ -112,7 +116,7 @@ export function TownCard({
 
       {admin && (
         <Button size="sm" className="mt-2 w-full" onClick={onAddTea}>
-          <Plus /> 이 향·진에 차 등록
+          <Plus /> {town.landmark ? "이곳에 차 등록" : "이 향·진에 차 등록"}
         </Button>
       )}
     </motion.div>

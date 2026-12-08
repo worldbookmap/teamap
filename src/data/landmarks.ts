@@ -523,3 +523,20 @@ export const LANDMARKS: Landmark[] = [
     note: "천목호 백차(天目湖白茶)의 산지 · 율양시",
   },
 ];
+
+export const LANDMARK_KIND_KO = { mountain: "차산", lake: "호수", village: "차 마을" } as const;
+
+/** 지역 검색용: 간체·번체·한글 이름으로 차 마을·차산·호수 찾기 (simplify 는 번체 → 간체) */
+export function searchLandmarks(query: string, simplify: (s: string) => string, limit = 8) {
+  const q = query.trim().replace(/\s+/g, "");
+  if (!q) return [];
+  const qs = simplify(q);
+  const starts: Landmark[] = [];
+  const contains: Landmark[] = [];
+  for (const m of LANDMARKS) {
+    const names = [m.zh, m.trad ?? "", m.ko.replace(/\s+/g, "")];
+    if (names.some((n) => n.startsWith(q) || n.startsWith(qs))) starts.push(m);
+    else if (names.some((n) => n.includes(q) || n.includes(qs))) contains.push(m);
+  }
+  return [...starts, ...contains].slice(0, limit);
+}

@@ -1,9 +1,10 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { MapPin, Search, X } from "lucide-react";
+import { Home, MapPin, Mountain, Search, Waves, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { LANDMARK_KIND_KO, searchLandmarks, type Landmark } from "@/data/landmarks";
 import type { HanjaConverter } from "@/lib/hanja";
 import { countryKo, levelLabel, searchRegions, type RegionIndex, type RegionSearchItem } from "@/lib/regions";
 import { loadTownIndex, searchTowns, type TownSearchItem } from "@/lib/towns";
@@ -16,12 +17,14 @@ export function RegionSearch({
   regions,
   onSelect,
   onSelectTown,
+  onSelectLandmark,
 }: {
   search: RegionSearchItem[];
   conv: HanjaConverter | null;
   regions: RegionIndex | null;
   onSelect: (adcode: string) => void;
   onSelectTown: (town: TownSearchItem) => void;
+  onSelectLandmark: (m: Landmark) => void;
 }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -39,13 +42,17 @@ export function RegionSearch({
     };
   }, [open, conv, townIndex]);
 
-  type Entry = { kind: "region"; item: RegionSearchItem } | { kind: "town"; item: TownSearchItem };
+  type Entry =
+    | { kind: "region"; item: RegionSearchItem }
+    | { kind: "landmark"; item: Landmark }
+    | { kind: "town"; item: TownSearchItem };
   const results = useMemo<Entry[]>(() => {
     if (!conv) return [];
     const simplify = (x: string) => conv.simplify(x);
     const r = searchRegions(search, query, simplify, 10).map((item) => ({ kind: "region" as const, item }));
+    const m = searchLandmarks(query, simplify, 6).map((item) => ({ kind: "landmark" as const, item }));
     const t = townIndex ? searchTowns(townIndex, query, simplify, 8).map((item) => ({ kind: "town" as const, item })) : [];
-    return [...r, ...t];
+    return [...r, ...m, ...t];
   }, [search, query, conv, townIndex]);
 
   const close = () => {
@@ -69,6 +76,7 @@ export function RegionSearch({
 
   const pick = (e: Entry) => {
     if (e.kind === "region") onSelect(e.item.adcode);
+    else if (e.kind === "landmark") onSelectLandmark(e.item);
     else onSelectTown(e.item);
     close();
   };
@@ -113,7 +121,7 @@ export function RegionSearch({
                   pick(results[active]);
                 }
               }}
-              placeholder="지역·향진 찾기 — 항주, 무이산, 이무…"
+              placeholder="지역·향진·차 마을 찾기 — 항주, 이무, 노반장…"
               aria-label="지역 검색"
               className="h-9 w-full rounded-lg border bg-card/95 pr-8 pl-8 text-base shadow-sm sm:text-sm backdrop-blur outline-none focus-visible:ring-2 focus-visible:ring-ring"
             />
@@ -129,9 +137,11 @@ export function RegionSearch({
             {query && (
               <ul className="absolute right-0 z-30 mt-1 max-h-80 w-full overflow-y-auto rounded-lg border bg-popover p-1 shadow-lg">
                 {results.map((e, i) => (
-                  <li key={`${e.kind}-${e.kind === "region" ? e.item.adcode : e.item.code}`}>
-                    {e.kind === "town" && (i === 0 || results[i - 1].kind !== "town") && (
-                      <div className="px-2 pt-2 pb-1 text-[10px] font-medium tracking-wider text-muted-foreground">향·진 · 乡镇</div>
+                  <li key={`${e.kind}-${e.kind === "region" ? e.item.adcode : e.kind === "landmark" ? e.item.id : e.item.code}`}>
+                    {e.kind !== "region" && (i === 0 || results[i - 1].kind !== e.kind) && (
+                      <div className="px-2 pt-2 pb-1 text-[10px] font-medium tracking-wider text-muted-foreground">
+                        {e.kind === "town" ? "향·진 · 乡镇" : "차 마을·차산·호수 · 茶村名山"}
+                      </div>
                     )}
                     <button
                       type="button"
@@ -139,19 +149,34 @@ export function RegionSearch({
                       onClick={() => pick(e)}
                       className={cn("flex w-full items-start gap-2 rounded-md px-2 py-1.5 text-left text-sm", i === active && "bg-accent")}
                     >
-                      <MapPin className={cn("mt-0.5 size-3.5 shrink-0", e.kind === "region" ? "text-seal" : "text-muted-foreground")} />
+                      {e.kind === "landmark" ? (
+                        (() => {
+                          const Icon = e.item.kind === "village" ? Home : e.item.kind === "lake" ? Waves : Mountain;
+                          return <Icon className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />;
+                        })()
+                      ) : (
+                        <MapPin className={cn("mt-0.5 size-3.5 shrink-0", e.kind === "region" ? "text-seal" : "text-muted-foreground")} />
+                      )}
                       <span className="min-w-0 flex-1">
                         <span className="flex items-baseline gap-1.5">
                           <span className="font-zh font-medium">{e.item.zh}</span>
                           <span>{e.item.ko}</span>
                           <span className="ml-auto shrink-0 text-[10px] text-muted-foreground">
-                            {e.kind === "region" ? levelLabel(e.item.adcode, e.item.level) : e.item.lng != null ? "향·진" : "향·진 (위치 없음)"}
+                            {e.kind === "region"
+                              ? levelLabel(e.item.adcode, e.item.level)
+                              : e.kind === "landmark"
+                                ? LANDMARK_KIND_KO[e.item.kind ?? "mountain"]
+                                : e.item.lng != null
+                                  ? "향·진"
+                                  : "향·진 (위치 없음)"}
                           </span>
                         </span>
                         <span className="block truncate text-xs text-muted-foreground">
                           {e.kind === "region"
                             ? e.item.full_ko.split(" ").slice(0, -1).join(" ") || countryKo(e.item.adcode)
-                            : countyLabel(e.item.county)}
+                            : e.kind === "landmark"
+                              ? [countyLabel(e.item.path[2]), e.item.note].filter(Boolean).join(" · ")
+                              : countyLabel(e.item.county)}
                         </span>
                       </span>
                     </button>

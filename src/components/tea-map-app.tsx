@@ -673,6 +673,19 @@ export function TeaMapApp() {
                 goTo(t.county);
                 setFocusTown({ code: t.code, county: t.county, zh: t.zh, ko: t.ko, lng: t.lng, lat: t.lat });
               }}
+              onSelectLandmark={(m) => {
+                const county = m.path[2] ?? m.path[m.path.length - 1];
+                goTo(county);
+                setFocusTown({
+                  code: `lm-${m.id}`,
+                  county,
+                  zh: m.path[0] === "710000" ? (m.trad ?? m.zh) : m.zh,
+                  ko: m.ko,
+                  lng: m.lng,
+                  lat: m.lat,
+                  landmark: { kind: m.kind ?? "mountain", note: m.note },
+                });
+              }}
             />
           </div>
 
@@ -729,8 +742,8 @@ export function TeaMapApp() {
                     const origin = makeOrigin(regions, conv, focusTown.county);
                     if (!origin) return;
                     origin.detail = {
-                      kind: "town",
-                      code: focusTown.code,
+                      kind: focusTown.landmark ? "place" : "town",
+                      ...(focusTown.landmark ? {} : { code: focusTown.code }),
                       name_zh: focusTown.zh,
                       name_ko: focusTown.ko,
                       ...(focusTown.lng != null && focusTown.lat != null ? { lng: focusTown.lng, lat: focusTown.lat } : {}),

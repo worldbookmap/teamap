@@ -31,6 +31,8 @@ export interface TownFocus {
   ko: string;
   lng?: number;
   lat?: number;
+  /** 향·진이 아니라 지도에 그려 둔 차 마을·차산·호수(LANDMARKS)를 고른 경우 */
+  landmark?: { kind: "mountain" | "lake" | "village"; note?: string };
 }
 
 export interface TownSearchItem {
