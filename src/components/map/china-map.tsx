@@ -1037,7 +1037,11 @@ export function ChinaMap({
                 const sc = cs(k);
                 /** 이미 자리 잡은 이름 줄과 산 모양 (지도 좌표, [왼, 위, 오른, 아래]) */
                 const taken: [number, number, number, number][] = mountains.map((p) =>
-                  p.kind === "lake" ? [p.x - 17 * sc, p.y - 15 * sc, p.x + 17 * sc, p.y + 3 * sc] : [p.x - 17 * sc, p.y - 22 * sc, p.x + 21 * sc, p.y],
+                  p.kind === "lake"
+                    ? [p.x - 17 * sc, p.y - 15 * sc, p.x + 17 * sc, p.y + 3 * sc]
+                    : p.kind === "village"
+                      ? [p.x - 10 * sc, p.y - 17 * sc, p.x + 10 * sc, p.y]
+                      : [p.x - 17 * sc, p.y - 22 * sc, p.x + 21 * sc, p.y],
                 );
                 /** 이름을 놓아 볼 자리: 꼭대기 위 → 밑변 아래 → 오른쪽 → 왼쪽 (x·y 는 글자 기준점, 화면 px) */
                 const SPOTS = [
@@ -1046,8 +1050,15 @@ export function ChinaMap({
                   { x: 23, y: -6, anchor: "start" },
                   { x: -19, y: -6, anchor: "end" },
                 ] as const;
+                /** 마을은 집 모양이 작아 이름을 더 가까이 */
+                const VILLAGE_SPOTS = [
+                  { x: 0, y: -21, anchor: "middle" },
+                  { x: 0, y: 12, anchor: "middle" },
+                  { x: 13, y: -5, anchor: "start" },
+                  { x: -13, y: -5, anchor: "end" },
+                ] as const;
                 /** 이름 줄 영역 (지도 좌표, [왼, 위, 오른, 아래]) */
-                const line = (m: (typeof mountains)[number], spot: (typeof SPOTS)[number]): [number, number, number, number] => {
+                const line = (m: (typeof mountains)[number], spot: (typeof SPOTS)[number] | (typeof VILLAGE_SPOTS)[number]): [number, number, number, number] => {
                   const w = m.half * 2;
                   const left = spot.anchor === "middle" ? spot.x - m.half : spot.anchor === "start" ? spot.x : spot.x - w;
                   return [m.x + left * sc, m.y + (spot.y - 11) * sc, m.x + (left + w) * sc, m.y + (spot.y + 3) * sc];
@@ -1059,7 +1070,7 @@ export function ChinaMap({
                   .map((m, i) => ({ m, i }))
                   .sort((a, b) => a.m.y - b.m.y)
                   .map(({ m, i }) => {
-                    const spot = SPOTS.find((sp) => !hits(line(m, sp), i)) ?? null;
+                    const spot = (m.kind === "village" ? VILLAGE_SPOTS : SPOTS).find((sp) => !hits(line(m, sp), i)) ?? null;
                     if (spot) taken.push(line(m, spot));
                     return { m, spot };
                   })
@@ -1086,6 +1097,13 @@ export function ChinaMap({
                             style={{ fill: "none", stroke: "var(--map-lake-wave)", strokeWidth: 1.3, strokeLinecap: "round" }}
                           />
                         </>
+                      ) : m.kind === "village" ? (
+                        <>
+                          {/* 지붕 · 벽 · 문이 있는 작은 집 (밑변 가운데가 실제 위치) */}
+                          <path d="M-6.5 -8.5 L-6.5 0 L6.5 0 L6.5 -8.5 Z" style={{ fill: "var(--map-village-wall)", stroke: "var(--map-land)", strokeWidth: 1.2, strokeLinejoin: "round" }} />
+                          <path d="M-9.5 -7.5 L0 -16 L9.5 -7.5 Z" style={{ fill: "var(--map-village-roof)", stroke: "var(--map-land)", strokeWidth: 1.3, strokeLinejoin: "round" }} />
+                          <path d="M-1.8 0 L-1.8 -4.5 L1.8 -4.5 L1.8 0 Z" style={{ fill: "var(--map-village)" }} />
+                        </>
                       ) : (
                         <>
                           {/* 뒤 봉우리 · 앞 봉우리 · 눈 덮인 꼭대기 (밑변이 실제 위치) */}
@@ -1100,7 +1118,7 @@ export function ChinaMap({
                           x={spot.x}
                           y={spot.y}
                           className="font-zh"
-                          style={{ fill: m.kind === "lake" ? "var(--map-lake-label)" : "var(--map-mountain)", fontSize: 11, fontWeight: 700, paintOrder: "stroke", stroke: "var(--map-land)", strokeWidth: 3 }}
+                          style={{ fill: m.kind === "lake" ? "var(--map-lake-label)" : m.kind === "village" ? "var(--map-village)" : "var(--map-mountain)", fontSize: m.kind === "village" ? 10.5 : 11, fontWeight: 700, paintOrder: "stroke", stroke: "var(--map-land)", strokeWidth: 3 }}
                         >
                           {m.name}
                           <tspan style={{ fontSize: 9.5, fontWeight: 500 }}> {m.ko}</tspan>

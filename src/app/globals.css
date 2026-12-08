@@ -107,6 +107,10 @@
   --map-lake: oklch(0.74 0.075 215);
   --map-lake-wave: oklch(0.97 0.02 215);
   --map-lake-label: oklch(0.45 0.08 225);
+  /* 이름난 차 마을 */
+  --map-village: oklch(0.48 0.09 50);
+  --map-village-roof: oklch(0.5 0.11 40);
+  --map-village-wall: oklch(0.95 0.03 80);
   /* 차가 있는 구역의 다류별 바탕색 */
   --tint-green: #e3ebcf;
   --tint-white: #f1ebdc;
@@ -165,6 +169,9 @@
   --map-lake: oklch(0.52 0.08 225);
   --map-lake-wave: oklch(0.86 0.04 215);
   --map-lake-label: oklch(0.8 0.08 215);
+  --map-village: oklch(0.8 0.08 65);
+  --map-village-roof: oklch(0.62 0.11 45);
+  --map-village-wall: oklch(0.88 0.03 80);
   --tint-green: color-mix(in oklch, #6f8f3a 40%, oklch(0.27 0.02 60));
   --tint-white: color-mix(in oklch, #b5a27a 40%, oklch(0.27 0.02 60));
   --tint-yellow: color-mix(in oklch, #c69a1e 40%, oklch(0.27 0.02 60));

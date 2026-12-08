@@ -1,5 +1,5 @@
 /**
- * 지도에 산 모양으로 그려 두는 이름난 차산 (kind: "lake" 면 호수 모양).
+ * 지도에 산 모양으로 그려 두는 이름난 차산 (kind: "lake" 면 호수, "village" 면 차 마을 집 모양).
  * path 는 [성, 시·현, 향·진] adcode — 그중 한 곳의 지도를 볼 때 표시합니다.
  */
 export interface Landmark {
@@ -14,8 +14,8 @@ export interface Landmark {
   path: string[];
   /** 마우스를 올리면 보이는 설명 */
   note?: string;
-  /** 기본은 산. 호수는 lng·lat 이 호수 가운데 */
-  kind?: "mountain" | "lake";
+  /** 기본은 산. 호수는 lng·lat 이 호수 가운데, 마을은 집 모양 */
+  kind?: "mountain" | "lake" | "village";
 }
 
 export const LANDMARKS: Landmark[] = [
@@ -199,6 +199,7 @@ export const LANDMARKS: Landmark[] = [
     lat: 23.706667,
     path: ["530000", "530900", "530925"],
     note: "빙도(冰島) 보이차의 산지 · 빙도노채, 쌍강현 맹고진",
+    kind: "village",
   },
   {
     id: "baiying",
@@ -210,6 +211,106 @@ export const LANDMARKS: Landmark[] = [
     lat: 24.533333,
     path: ["530000", "530900", "530922"],
     note: "백앵산(白鶯山) 고차원 · 운현 만만진",
+  },
+  {
+    id: "laobanzhang",
+    zh: "老班章",
+    ko: "노반장",
+    // OpenStreetMap 마을 위치 (맹해현 포랑산향)
+    lng: 100.49711,
+    lat: 21.73172,
+    path: ["530000", "532800", "532822"],
+    note: "'보이차의 왕' 노반장(老班章) 고수차의 마을 · 맹해현 포랑산향",
+    kind: "village",
+  },
+  {
+    id: "xinbanzhang",
+    zh: "新班章",
+    ko: "신반장",
+    // OpenStreetMap 마을 위치 (맹해현 포랑산향, 노반장 남서쪽)
+    lng: 100.45238,
+    lat: 21.69708,
+    path: ["530000", "532800", "532822"],
+    note: "신반장(新班章) 고수차의 마을 · 맹해현 포랑산향",
+    kind: "village",
+  },
+  {
+    id: "laomane",
+    zh: "老曼峨",
+    ko: "노만아",
+    // OpenStreetMap 마을 위치 (맹해현 포랑산향)
+    lng: 100.41609,
+    lat: 21.66012,
+    path: ["530000", "532800", "532822"],
+    note: "쓴맛이 센 노만아(老曼峨) 고수차의 마을 · 맹해현 포랑산향",
+    kind: "village",
+  },
+  {
+    id: "pasha",
+    zh: "帕沙",
+    ko: "파사",
+    // OpenStreetMap 마을 위치 (맹해현 격랑화향)
+    lng: 100.55043,
+    lat: 21.82949,
+    path: ["530000", "532800", "532822"],
+    note: "파사(帕沙) 고수차의 마을 · 맹해현 격랑화향",
+    kind: "village",
+  },
+  {
+    id: "xiaomengsong",
+    zh: "小勐宋",
+    ko: "소맹송",
+    // OpenStreetMap 勐宋村 위치 (경홍시 맹룡진, 맹해현 맹송향의 '대맹송'과 구분해 소맹송이라 부름)
+    lng: 100.50834,
+    lat: 21.49496,
+    path: ["530000", "532800", "532801"],
+    note: "소맹송(小勐宋) 고수차의 마을 · 경홍시 맹룡진 맹송촌",
+    kind: "village",
+  },
+  {
+    id: "guafengzhai",
+    zh: "刮风寨",
+    trad: "颳風寨",
+    ko: "괄풍채",
+    // OpenStreetMap 마을 위치 (맹랍현 이무진, 라오스 국경 가까이)
+    lng: 101.60173,
+    lat: 22.03489,
+    path: ["530000", "532800", "532823"],
+    note: "괄풍채(刮風寨) 고수차의 마을 · 맹랍현 이무진",
+    kind: "village",
+  },
+  {
+    id: "mahei",
+    zh: "麻黑",
+    ko: "마흑",
+    // OpenStreetMap 마을 위치 (맹랍현 이무진)
+    lng: 101.49,
+    lat: 22.01756,
+    path: ["530000", "532800", "532823"],
+    note: "이무 마흑(麻黑) 고수차의 마을 · 맹랍현 이무진",
+    kind: "village",
+  },
+  {
+    id: "luoshuidong",
+    zh: "落水洞",
+    ko: "낙수동",
+    // OpenStreetMap 마을 위치 (맹랍현 이무진, 차마고도 옛길)
+    lng: 101.48194,
+    lat: 22.00709,
+    path: ["530000", "532800", "532823"],
+    note: "이무 낙수동(落水洞) 고수차의 마을 · 차마고도 옛길",
+    kind: "village",
+  },
+  {
+    id: "yibang",
+    zh: "倚邦",
+    ko: "의방",
+    // OpenStreetMap 마을 위치 (맹랍현 상명향)
+    lng: 101.32391,
+    lat: 22.20989,
+    path: ["530000", "532800", "532823"],
+    note: "고육대차산 의방(倚邦)의 옛 마을 · 맹랍현 상명향",
+    kind: "village",
   },
   {
     id: "mengding",
