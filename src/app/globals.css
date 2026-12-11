@@ -7,13 +7,21 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-noto-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), var(--font-noto-sans), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-noto-serif), ui-serif, serif;
   --font-zh: var(--font-noto-serif-sc), var(--font-noto-serif), serif;
   --font-heading: var(--font-noto-serif), ui-serif, serif;
-  --font-display: var(--font-instrument), var(--font-noto-serif), ui-serif, serif;
+  --font-display: var(--font-cormorant), var(--font-noto-serif), ui-serif, serif;
   --color-seal: var(--seal);
   --color-today: var(--today);
+  --color-today-ink: var(--today-ink);
+  --color-on-today: var(--ds-ink);
+  --color-primary-active: var(--primary-active);
+  --color-primary-disabled: var(--primary-disabled);
+  --color-surface-dark: var(--ds-surface-dark);
+  --color-surface-dark-elevated: var(--ds-surface-dark-elevated);
+  --color-on-dark: var(--ds-on-dark);
+  --color-on-dark-soft: var(--ds-on-dark-soft);
   --color-map-sea: var(--map-sea);
   --color-map-land: var(--map-land);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -45,68 +53,90 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 16px;
+  --radius-3xl: 16px;
+  --radius-4xl: 9999px;
+  /* 그림자는 거의 쓰지 않고 색 차이로 깊이를 냄 */
+  --shadow-sm: 0 1px 3px rgb(20 20 19 / 0.08);
+  --shadow-md: 0 1px 3px rgb(20 20 19 / 0.08);
+  --shadow-lg: 0 1px 3px rgb(20 20 19 / 0.08);
+  --shadow-xl: 0 1px 3px rgb(20 20 19 / 0.08);
 }
 
+/* 색·글꼴·모서리 값은 DESIGN.md 의 토큰을 따름 */
 :root {
-  /* 백자(白磁) 바탕에 먹색 글씨, 찻잎 초록 */
-  --background: oklch(0.972 0.013 85);
-  --foreground: oklch(0.23 0.018 160);
-  --card: oklch(0.988 0.008 85);
-  --card-foreground: oklch(0.23 0.018 160);
-  --popover: oklch(0.988 0.008 85);
-  --popover-foreground: oklch(0.23 0.018 160);
-  --primary: oklch(0.43 0.075 158); /* 찻잎 */
-  --primary-foreground: oklch(0.985 0.006 120);
-  --secondary: oklch(0.945 0.022 155); /* 청자 */
-  --secondary-foreground: oklch(0.33 0.06 158);
-  --muted: oklch(0.945 0.016 80);
-  --muted-foreground: oklch(0.53 0.018 150);
-  --accent: oklch(0.925 0.035 78);
-  --accent-foreground: oklch(0.26 0.03 158);
-  --destructive: oklch(0.55 0.17 30);
-  --border: oklch(0.885 0.022 78);
-  --input: oklch(0.87 0.024 78);
-  --ring: oklch(0.58 0.07 158);
-  --chart-1: oklch(0.55 0.09 155);
-  --chart-2: oklch(0.72 0.13 80);
-  --chart-3: oklch(0.55 0.07 195);
-  --chart-4: oklch(0.55 0.14 35);
-  --chart-5: oklch(0.38 0.03 150);
-  --radius: 0.75rem;
-  --sidebar: oklch(0.96 0.015 85);
-  --sidebar-foreground: oklch(0.23 0.018 160);
-  --sidebar-primary: oklch(0.43 0.075 158);
-  --sidebar-primary-foreground: oklch(0.985 0.006 120);
-  --sidebar-accent: oklch(0.925 0.035 78);
-  --sidebar-accent-foreground: oklch(0.26 0.03 158);
-  --sidebar-border: oklch(0.885 0.022 78);
-  --sidebar-ring: oklch(0.58 0.07 158);
+  /* DESIGN.md colors */
+  --ds-primary: #cc785c;
+  --ds-primary-active: #a9583e;
+  --ds-ink: #141413;
+  --ds-canvas: #faf9f5;
+  --ds-surface-dark: #181715;
+  --ds-surface-dark-elevated: #252320;
+  --ds-surface-dark-soft: #1f1e1b;
+  --ds-on-dark: #faf9f5;
+  --ds-on-dark-soft: #a09d96;
+  --ds-accent-teal: #5db8a6;
+  --ds-accent-amber: #e8a55a;
 
-  /* 지도: 물안개 낀 청자빛 바다 */
-  --map-sea: oklch(0.915 0.022 195);
-  --map-land: oklch(0.997 0.002 100);
-  --map-world: oklch(0.945 0.012 150); /* 중국 밖 육지 */
-  --map-world-stroke: oklch(0.87 0.015 150);
-  --map-land-hover: oklch(0.955 0.03 150);
-  --map-stroke: oklch(0.84 0.012 120);
-  --map-label: oklch(0.4 0.02 155);
-  --seal: oklch(0.54 0.165 30); /* 낙관 인주 */
-  --today: oklch(0.66 0.16 62); /* 오늘의 차 (세미나 강조) */
+  /* 크림 바탕에 먹색 글씨, 코랄 강조 */
+  --background: var(--ds-canvas);
+  --foreground: var(--ds-ink);
+  --card: var(--ds-canvas);
+  --card-foreground: var(--ds-ink);
+  --popover: var(--ds-canvas);
+  --popover-foreground: var(--ds-ink);
+  --primary: var(--ds-primary);
+  --primary-active: var(--ds-primary-active);
+  --primary-disabled: #e6dfd8;
+  --primary-foreground: #ffffff;
+  --secondary: #efe9de; /* surface-card */
+  --secondary-foreground: var(--ds-ink);
+  --muted: #f5f0e8; /* surface-soft */
+  --muted-foreground: #6c6a64;
+  --accent: #e8e0d2; /* surface-cream-strong */
+  --accent-foreground: var(--ds-ink);
+  --destructive: #c64545;
+  --border: #e6dfd8; /* hairline */
+  --input: #e6dfd8;
+  --ring: var(--ds-primary);
+  --chart-1: var(--ds-accent-teal);
+  --chart-2: var(--ds-accent-amber);
+  --chart-3: #5db872;
+  --chart-4: var(--ds-primary);
+  --chart-5: #3d3d3a;
+  --radius: 12px;
+  --sidebar: var(--muted);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+
+  /* 지도: 크림색 바다 위에 캔버스색 땅 */
+  --map-sea: #e8e0d2;
+  --map-land: #faf9f5;
+  --map-world: #f1ebe1; /* 중국 밖 육지 */
+  --map-world-stroke: #dcd3c5;
+  --map-land-hover: #efe9de;
+  --map-stroke: #d3c9ba;
+  --map-label: #3d3d3a;
+  --seal: var(--ds-primary-active); /* 작은 글씨·지도 표시용 코랄 (옅은 코랄은 작은 글씨에서 잘 안 읽힘) */
+  --today: var(--ds-accent-amber); /* 오늘의 차 (세미나 강조) */
+  --today-ink: color-mix(in srgb, var(--ds-accent-amber) 58%, var(--ds-ink));
   /* 이름난 차산 */
-  --map-mountain: oklch(0.45 0.07 150);
-  --map-mountain-back: oklch(0.62 0.06 150);
-  --map-mountain-cap: oklch(0.98 0.01 150);
+  --map-mountain: oklch(0.45 0.05 135);
+  --map-mountain-back: oklch(0.64 0.045 130);
+  --map-mountain-cap: #faf9f5;
   /* 이름난 호수 */
-  --map-lake: oklch(0.74 0.075 215);
-  --map-lake-wave: oklch(0.97 0.02 215);
-  --map-lake-label: oklch(0.45 0.08 225);
+  --map-lake: color-mix(in srgb, var(--ds-accent-teal) 78%, var(--ds-canvas));
+  --map-lake-wave: #faf9f5;
+  --map-lake-label: color-mix(in srgb, var(--ds-accent-teal) 52%, var(--ds-ink));
   /* 이름난 차 마을 */
   --map-village: oklch(0.48 0.09 50);
   --map-village-roof: oklch(0.5 0.11 40);
@@ -121,63 +151,49 @@
 }
 
 .dark {
-  /* 우린 보이차 빛 */
-  --background: oklch(0.2 0.018 55);
-  --foreground: oklch(0.94 0.008 110);
-  --card: oklch(0.24 0.02 55);
-  --card-foreground: oklch(0.94 0.008 110);
-  --popover: oklch(0.24 0.02 55);
-  --popover-foreground: oklch(0.94 0.008 110);
-  --primary: oklch(0.8 0.1 150);
-  --primary-foreground: oklch(0.2 0.03 160);
-  --secondary: oklch(0.27 0.03 158);
-  --secondary-foreground: oklch(0.9 0.04 150);
-  --muted: oklch(0.27 0.018 55);
-  --muted-foreground: oklch(0.7 0.015 140);
-  --accent: oklch(0.31 0.03 65);
-  --accent-foreground: oklch(0.94 0.008 110);
-  --destructive: oklch(0.65 0.17 30);
-  --border: oklch(0.34 0.022 60);
-  --input: oklch(0.36 0.024 60);
-  --ring: oklch(0.62 0.09 150);
-  --chart-1: oklch(0.72 0.1 150);
-  --chart-2: oklch(0.78 0.12 80);
-  --chart-3: oklch(0.7 0.07 195);
-  --chart-4: oklch(0.68 0.14 35);
-  --chart-5: oklch(0.82 0.02 120);
-  --sidebar: oklch(0.22 0.018 55);
-  --sidebar-foreground: oklch(0.94 0.008 110);
-  --sidebar-primary: oklch(0.8 0.1 150);
-  --sidebar-primary-foreground: oklch(0.2 0.03 160);
-  --sidebar-accent: oklch(0.31 0.03 65);
-  --sidebar-accent-foreground: oklch(0.94 0.008 110);
-  --sidebar-border: oklch(0.34 0.022 60);
-  --sidebar-ring: oklch(0.62 0.09 150);
+  /* DESIGN.md 의 surface-dark 계열 */
+  --background: var(--ds-surface-dark);
+  --foreground: var(--ds-on-dark);
+  --card: var(--ds-surface-dark-soft);
+  --card-foreground: var(--ds-on-dark);
+  --popover: var(--ds-surface-dark-soft);
+  --popover-foreground: var(--ds-on-dark);
+  --primary-disabled: #35322d;
+  --secondary: #2e2b27;
+  --secondary-foreground: var(--ds-on-dark);
+  --muted: var(--ds-surface-dark-elevated);
+  --muted-foreground: var(--ds-on-dark-soft);
+  --accent: #35322d;
+  --accent-foreground: var(--ds-on-dark);
+  --destructive: #e07070;
+  --border: #35322d;
+  --input: #3d3a34;
+  --chart-5: var(--ds-on-dark-soft);
 
-  --map-sea: oklch(0.23 0.045 240);
-  --map-land: oklch(0.27 0.02 60);
-  --map-world: oklch(0.29 0.035 140);
-  --map-world-stroke: oklch(0.36 0.04 140);
-  --map-land-hover: oklch(0.34 0.04 120);
-  --map-stroke: oklch(0.42 0.025 65);
-  --map-label: oklch(0.82 0.02 80);
-  --seal: oklch(0.63 0.16 30);
-  --today: oklch(0.8 0.15 80);
-  --map-mountain: oklch(0.78 0.08 150);
-  --map-mountain-back: oklch(0.6 0.06 150);
-  --map-mountain-cap: oklch(0.97 0.01 150);
-  --map-lake: oklch(0.52 0.08 225);
-  --map-lake-wave: oklch(0.86 0.04 215);
-  --map-lake-label: oklch(0.8 0.08 215);
+  --map-sea: #141310;
+  --map-land: #2a2824;
+  --map-world: #1f1e1b;
+  --map-world-stroke: #35322d;
+  --map-land-hover: #35322d;
+  --map-stroke: #4a463f;
+  --map-label: #d8d4ca;
+  --seal: color-mix(in srgb, var(--ds-primary) 82%, var(--ds-on-dark));
+  --today-ink: var(--ds-accent-amber);
+  --map-mountain: oklch(0.78 0.06 135);
+  --map-mountain-back: oklch(0.6 0.05 130);
+  --map-mountain-cap: #faf9f5;
+  --map-lake: color-mix(in srgb, var(--ds-accent-teal) 55%, var(--ds-surface-dark));
+  --map-lake-wave: color-mix(in srgb, var(--ds-accent-teal) 40%, var(--ds-on-dark));
+  --map-lake-label: color-mix(in srgb, var(--ds-accent-teal) 80%, var(--ds-on-dark));
   --map-village: oklch(0.8 0.08 65);
   --map-village-roof: oklch(0.62 0.11 45);
   --map-village-wall: oklch(0.88 0.03 80);
-  --tint-green: color-mix(in oklch, #6f8f3a 40%, oklch(0.27 0.02 60));
-  --tint-white: color-mix(in oklch, #b5a27a 40%, oklch(0.27 0.02 60));
-  --tint-yellow: color-mix(in oklch, #c69a1e 40%, oklch(0.27 0.02 60));
-  --tint-oolong: color-mix(in oklch, #3f7f74 40%, oklch(0.27 0.02 60));
-  --tint-black: color-mix(in oklch, #a8432d 40%, oklch(0.27 0.02 60));
-  --tint-dark: color-mix(in oklch, #8a6a55 40%, oklch(0.27 0.02 60));
+  --tint-green: color-mix(in oklch, #6f8f3a 40%, var(--map-land));
+  --tint-white: color-mix(in oklch, #b5a27a 40%, var(--map-land));
+  --tint-yellow: color-mix(in oklch, #c69a1e 40%, var(--map-land));
+  --tint-oolong: color-mix(in oklch, #3f7f74 40%, var(--map-land));
+  --tint-black: color-mix(in oklch, #a8432d 40%, var(--map-land));
+  --tint-dark: color-mix(in oklch, #8a6a55 40%, var(--map-land));
 }
 
 @layer base {
@@ -191,16 +207,15 @@
     @apply font-sans;
   }
 }
-/* 찻물이 번진 듯한 은은한 바탕 */
-.paper-grain {
-  background-image:
-    radial-gradient(circle at 20% 10%, oklch(0.9 0.04 90 / 0.35), transparent 40%),
-    radial-gradient(circle at 85% 80%, oklch(0.88 0.05 130 / 0.25), transparent 45%);
-}
-.dark .paper-grain {
-  background-image:
-    radial-gradient(circle at 20% 10%, oklch(0.35 0.04 60 / 0.35), transparent 40%),
-    radial-gradient(circle at 85% 80%, oklch(0.3 0.05 130 / 0.25), transparent 45%);
+/* 세리프 제목: 굵게 하지 않고 자간을 살짝 좁힘 */
+@layer components {
+  .font-heading {
+    letter-spacing: -0.012em;
+  }
+  .font-display {
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
 }
 
 /* 땅 그림자는 무거워서 확대·이동 중과 터치 기기에서는 끔 */

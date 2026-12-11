@@ -71,14 +71,14 @@ export function Landing({ entries, onEnter }: { entries: ChangelogEntry[]; onEnt
               alt={CLUB.en}
               width={72}
               height={72}
-              className="size-18 rounded-full bg-white object-cover shadow-md ring-4 ring-card/80"
+              className="size-18 rounded-full bg-white object-cover ring-1 ring-border"
             />
             {/* 낙관 */}
-            <span className="absolute -right-2 -bottom-1 grid size-7 rotate-6 place-items-center rounded-[5px] bg-seal font-zh text-sm font-bold text-white shadow-sm">
+            <span className="absolute -right-2 -bottom-1 grid size-7 rotate-6 place-items-center rounded-[5px] bg-primary font-zh text-sm font-normal text-white">
               茶
             </span>
           </div>
-          <h1 className="mt-4 font-display text-5xl leading-none tracking-tight sm:text-6xl">
+          <h1 className="mt-4 font-display text-6xl leading-none sm:text-7xl">
             Teaggle<span className="text-seal">.</span>
           </h1>
           <p className="mt-2 text-[11px] font-medium tracking-[0.25em] text-muted-foreground uppercase">
@@ -89,11 +89,11 @@ export function Landing({ entries, onEnter }: { entries: ChangelogEntry[]; onEnt
             href={CLUB.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-flex items-center gap-2 rounded-full border border-seal/25 bg-card/70 py-1 pr-3.5 pl-1 text-sm shadow-sm backdrop-blur transition hover:border-seal/50"
+            className="mt-4 inline-flex items-center gap-2 rounded-full border bg-background py-1 pr-3.5 pl-1 text-sm"
           >
-            <span className="rounded-full bg-seal px-2 py-0.5 text-[11px] font-semibold text-white">운영</span>
+            <span className="rounded-full bg-primary px-2 py-0.5 text-[11px] font-medium text-white">운영</span>
             <span>
-              <b className="font-semibold text-seal">{CLUB.name}</b> <span className="font-medium">{CLUB.en}</span>
+              <b className="font-medium">{CLUB.name}</b> <span className="font-medium">{CLUB.en}</span>
             </span>
           </a>
         </motion.header>
@@ -102,7 +102,7 @@ export function Landing({ entries, onEnter }: { entries: ChangelogEntry[]; onEnt
           <motion.section
             key={entry.date}
             className={cn(
-              "rounded-2xl border border-border/70 bg-card/75 p-5 shadow-[0_20px_50px_-20px_oklch(0.3_0.04_160/0.3)] backdrop-blur-md sm:p-6",
+              "rounded-lg bg-secondary p-6 sm:p-8",
               n === 0 ? "mt-8" : "mt-3",
             )}
             initial={{ opacity: 0, y: 16 }}
@@ -110,10 +110,10 @@ export function Landing({ entries, onEnter }: { entries: ChangelogEntry[]; onEnt
             transition={{ duration: 0.55, delay: n === 0 ? 0.12 : (n - 1) * 0.08, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-heading text-lg font-semibold">{n === 0 ? "새로워진 점" : "이전 업데이트"}</h2>
+              <h2 className="font-heading text-2xl font-normal">{n === 0 ? "새로워진 점" : "이전 업데이트"}</h2>
               <time
                 dateTime={entry.date}
-                className="rounded-full border border-seal/30 bg-seal/8 px-2.5 py-0.5 text-xs font-medium text-seal"
+                className="rounded-full bg-background px-3 py-1 text-xs font-medium"
               >
                 {formatDate(entry.date)} 업데이트
               </time>
@@ -127,7 +127,7 @@ export function Landing({ entries, onEnter }: { entries: ChangelogEntry[]; onEnt
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.35, delay: 0.25 + i * 0.05 }}
                 >
-                  <Leaf className="mt-[0.3rem] size-3.5 shrink-0 text-primary" />
+                  <Leaf className="mt-[0.3rem] size-3.5 shrink-0 text-muted-foreground" />
                   <span>{item}</span>
                 </motion.li>
               ))}
@@ -149,14 +149,14 @@ export function Landing({ entries, onEnter }: { entries: ChangelogEntry[]; onEnt
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.45 }}
         >
-          <Button size="lg" onClick={onEnter} className="h-11 w-full rounded-full px-7 text-base shadow-md sm:w-auto">
+          <Button size="lg" onClick={onEnter} className="w-full sm:w-auto">
             지도 보러 가기 <ArrowRight />
           </Button>
         </motion.div>
 
         {/* 운영 클럽 소개 */}
         <motion.aside
-          className="mt-8 flex flex-col items-center gap-4 rounded-2xl border border-seal/20 bg-[color-mix(in_oklch,var(--seal)_7%,var(--card))]/85 p-5 text-center shadow-sm backdrop-blur-md sm:flex-row sm:text-left"
+          className="mt-8 flex flex-col items-center gap-4 rounded-lg border border-on-dark/10 bg-surface-dark p-6 text-center text-on-dark sm:flex-row sm:text-left"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
@@ -166,16 +166,16 @@ export function Landing({ entries, onEnter }: { entries: ChangelogEntry[]; onEnt
             alt=""
             width={64}
             height={64}
-            className="size-16 shrink-0 rounded-full bg-white object-cover shadow-sm ring-2 ring-seal/30"
+            className="size-16 shrink-0 rounded-full bg-white object-cover"
           />
           <div className="min-w-0 flex-1">
-            <p className="text-xs tracking-wider text-muted-foreground">이 지도를 운영하는 차 모임</p>
-            <p className="mt-0.5 font-heading text-xl font-bold">
-              <span className="text-seal">{CLUB.name}</span> {CLUB.en}
+            <p className="text-xs text-on-dark-soft">이 지도를 운영하는 차 모임</p>
+            <p className="mt-0.5 font-heading text-xl font-normal">
+              {CLUB.name} {CLUB.en}
             </p>
-            <p className="mt-1 text-sm text-muted-foreground">새 소식은 인스타그램에서 만나요.</p>
+            <p className="mt-1 text-sm text-on-dark-soft">새 소식은 인스타그램에서 만나요.</p>
           </div>
-          <ClubFollowButton />
+          <ClubFollowButton onDark />
         </motion.aside>
       </div>
     </motion.div>

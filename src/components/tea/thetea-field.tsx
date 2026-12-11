@@ -104,7 +104,7 @@ export function TheteaField({
         />
       )}
       {!auto && value.thetea_slug && index.exact(value)?.s !== value.thetea_slug && (
-        <button type="button" className="text-xs text-primary hover:underline" onClick={() => onChange(null)}>
+        <button type="button" className="text-xs text-seal hover:underline" onClick={() => onChange(null)}>
           직접 고른 글 대신 이름으로 자동 찾기
         </button>
       )}

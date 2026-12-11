@@ -38,7 +38,7 @@ export function MapViewer({
       {map && (
         <motion.div
           key={map.id}
-          className="fixed inset-0 z-[70] flex flex-col bg-black/90 text-white"
+          className="fixed inset-0 z-[70] flex flex-col bg-surface-dark/90 text-white"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -98,11 +98,11 @@ function Viewer({
 
   return (
     <>
-      <header className="flex items-start gap-3 bg-black/60 px-4 py-3">
+      <header className="flex items-start gap-3 bg-surface-dark/60 px-4 py-3">
         <div className="min-w-0 flex-1">
-          <p className="text-xs text-white/60">{regionLabel}</p>
-          <h2 className="font-heading truncate text-lg font-semibold">{map.title || "참고 지도"}</h2>
-          {map.description && <p className="mt-0.5 line-clamp-2 text-sm whitespace-pre-line text-white/75">{map.description}</p>}
+          <p className="text-xs text-on-dark-soft">{regionLabel}</p>
+          <h2 className="font-heading truncate text-lg font-normal">{map.title || "참고 지도"}</h2>
+          {map.description && <p className="mt-0.5 line-clamp-2 text-sm whitespace-pre-line text-on-dark-soft">{map.description}</p>}
         </div>
         <div className="flex shrink-0 items-center gap-1">
           {map.link && (
@@ -148,7 +148,7 @@ function Viewer({
             <img src={images[index]} alt={map.title} draggable={false} className="size-full object-contain select-none" />
           </div>
 
-          <div className="absolute right-3 bottom-3 flex flex-col gap-1 rounded-lg bg-black/60 p-1">
+          <div className="absolute right-3 bottom-3 flex flex-col gap-1 rounded-lg bg-surface-dark/60 p-1">
             <Button size="icon-sm" variant="ghost" className="text-white hover:bg-white/15" aria-label="확대" onClick={() => zoomBy(1.6)}>
               <Plus />
             </Button>
@@ -165,7 +165,7 @@ function Viewer({
               <Button
                 size="icon"
                 variant="secondary"
-                className="absolute top-1/2 left-3 -translate-y-1/2 rounded-full bg-black/50 text-white hover:bg-black/70"
+                className="absolute top-1/2 left-3 -translate-y-1/2 rounded-full bg-surface-dark/50 text-white hover:bg-surface-dark/70"
                 aria-label="이전 지도"
                 onClick={() => setIndex((i) => (i - 1 + images.length) % images.length)}
               >
@@ -174,7 +174,7 @@ function Viewer({
               <Button
                 size="icon"
                 variant="secondary"
-                className="absolute top-1/2 right-16 -translate-y-1/2 rounded-full bg-black/50 text-white hover:bg-black/70"
+                className="absolute top-1/2 right-16 -translate-y-1/2 rounded-full bg-surface-dark/50 text-white hover:bg-surface-dark/70"
                 aria-label="다음 지도"
                 onClick={() => setIndex((i) => (i + 1) % images.length)}
               >
@@ -194,7 +194,7 @@ function Viewer({
           )}
         </div>
       ) : (
-        <div className="grid flex-1 place-items-center p-6 text-center text-sm text-white/70">
+        <div className="grid flex-1 place-items-center p-6 text-center text-sm text-on-dark-soft">
           <div className="space-y-3">
             <p>이 참고 지도는 외부 링크로 연결되어 있어요.</p>
             {map.link && (

@@ -2,7 +2,7 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 
-/** 시작 화면 배경: 수묵화풍 차산(층층이 계단 차밭), 안개, 찻잔의 김, 흩날리는 찻잎 */
+/** 시작 화면 배경: 크림색 차산(코랄 선으로 그린 계단 차밭), 안개, 찻잔의 김, 흩날리는 찻잎 */
 
 const W = 1440;
 const H = 900;
@@ -30,11 +30,10 @@ export function LandingBackdrop() {
   const still = useReducedMotion();
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 overflow-hidden">
-      {/* 하늘: 위는 종이색, 아래로 갈수록 찻잎빛 */}
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,var(--background)_0%,color-mix(in_oklch,var(--primary)_10%,var(--background))_70%,color-mix(in_oklch,var(--primary)_18%,var(--background))_100%)]" />
+      <div className="absolute inset-0 bg-background" />
 
       {/* 큰 茶 글자 (낙관처럼 옅게) */}
-      <div className="absolute -top-[6vh] -left-[4vw] font-zh text-[min(62vw,46vh)] leading-none font-bold text-foreground opacity-[0.045] select-none">
+      <div className="absolute -top-[6vh] -left-[4vw] font-zh text-[min(62vw,46vh)] leading-none font-normal text-foreground opacity-[0.045] select-none">
         茶
       </div>
 
@@ -46,20 +45,20 @@ export function LandingBackdrop() {
             <stop offset="1" stopColor="var(--background)" stopOpacity="0" />
           </linearGradient>
           <linearGradient id="lb-mid" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="color-mix(in oklch, var(--primary) 42%, var(--background))" />
-            <stop offset="1" stopColor="color-mix(in oklch, var(--primary) 26%, var(--background))" />
+            <stop offset="0" stopColor="var(--accent)" />
+            <stop offset="1" stopColor="var(--muted)" />
           </linearGradient>
           <clipPath id="lb-mid-clip">
             <path d={MID} />
           </clipPath>
         </defs>
 
-        {/* 해 (인주색) */}
-        <circle cx="1130" cy="230" r="70" fill="var(--seal)" opacity="0.13" />
-        <circle cx="1130" cy="230" r="46" fill="var(--seal)" opacity="0.16" />
+        {/* 해 (코랄) */}
+        <circle cx="1130" cy="230" r="70" fill="var(--primary)" opacity="0.14" />
+        <circle cx="1130" cy="230" r="46" fill="var(--primary)" opacity="0.2" />
 
         {/* 먼 산 */}
-        <path d={FAR} fill="color-mix(in oklch, var(--foreground) 14%, var(--background))" opacity="0.55" />
+        <path d={FAR} fill="var(--secondary)" />
         <motion.rect
           x="-200"
           y="380"
@@ -72,7 +71,7 @@ export function LandingBackdrop() {
 
         {/* 가운데 차산과 계단 차밭 */}
         <path d={MID} fill="url(#lb-mid)" />
-        <g clipPath="url(#lb-mid-clip)" fill="none" stroke="color-mix(in oklch, var(--primary) 60%, var(--background))" strokeWidth="2.2" opacity="0.55">
+        <g clipPath="url(#lb-mid-clip)" fill="none" stroke="var(--primary)" strokeWidth="1.8" opacity="0.5">
           {TERRACES.map((d) => (
             <path key={d} d={d} strokeDasharray="2 7" strokeLinecap="round" />
           ))}
@@ -89,7 +88,7 @@ export function LandingBackdrop() {
         />
 
         {/* 앞 언덕 */}
-        <path d={NEAR} fill="color-mix(in oklch, var(--primary) 55%, var(--background))" opacity="0.9" />
+        <path d={NEAR} fill="color-mix(in srgb, var(--foreground) 5%, var(--accent))" />
 
         {/* 찻잔과 김 */}
         <g transform="translate(1170 735)">
@@ -106,9 +105,9 @@ export function LandingBackdrop() {
               transition={{ duration: 4.5, delay: i * 1.3, repeat: Infinity, ease: "easeInOut" }}
             />
           ))}
-          <ellipse cx="0" cy="22" rx="86" ry="12" fill="color-mix(in oklch, var(--foreground) 22%, var(--background))" />
-          <path d="M-66 -30 C -62 18 62 18 66 -30 Z" fill="var(--card)" stroke="color-mix(in oklch, var(--foreground) 35%, var(--background))" strokeWidth="2" />
-          <ellipse cx="0" cy="-30" rx="66" ry="10" fill="color-mix(in oklch, oklch(0.72 0.12 85) 70%, var(--card))" stroke="color-mix(in oklch, var(--foreground) 35%, var(--background))" strokeWidth="2" />
+          <ellipse cx="0" cy="22" rx="86" ry="12" fill="color-mix(in srgb, var(--foreground) 14%, var(--accent))" />
+          <path d="M-66 -30 C -62 18 62 18 66 -30 Z" fill="var(--card)" stroke="color-mix(in srgb, var(--foreground) 35%, var(--background))" strokeWidth="2" />
+          <ellipse cx="0" cy="-30" rx="66" ry="10" fill="color-mix(in oklch, var(--today) 70%, var(--card))" stroke="color-mix(in srgb, var(--foreground) 35%, var(--background))" strokeWidth="2" />
           <path d="M-40 -6 C -20 4 20 4 40 -6" fill="none" stroke="var(--primary)" strokeWidth="2.5" opacity="0.7" />
         </g>
       </svg>
@@ -127,8 +126,8 @@ export function LandingBackdrop() {
             animate={{ y: "115vh", x: [0, l.drift, -l.drift / 2, l.drift / 3], rotate: l.spin, opacity: [0, 0.75, 0.75, 0] }}
             transition={{ duration: l.dur, delay: l.delay, repeat: Infinity, ease: "linear" }}
           >
-            <path d={LEAF} fill="color-mix(in oklch, var(--primary) 75%, var(--background))" />
-            <path d="M1 0 L 30 0" stroke="color-mix(in oklch, var(--primary) 40%, var(--background))" strokeWidth="1" />
+            <path d={LEAF} fill="color-mix(in oklch, var(--primary) 55%, var(--background))" />
+            <path d="M1 0 L 30 0" stroke="var(--background)" strokeWidth="1" />
           </motion.svg>
         ))}
     </div>

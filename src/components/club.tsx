@@ -20,16 +20,17 @@ export function InstagramGlyph({ className }: { className?: string }) {
   );
 }
 
-/** 인스타그램으로 가는 둥근 버튼 */
-export function ClubFollowButton({ className, size = "md" }: { className?: string; size?: "sm" | "md" }) {
+/** 인스타그램으로 가는 버튼. 어두운 띠 위에서는 onDark */
+export function ClubFollowButton({ className, size = "md", onDark }: { className?: string; size?: "sm" | "md"; onDark?: boolean }) {
   return (
     <a
       href={CLUB.url}
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        "inline-flex shrink-0 items-center gap-1.5 rounded-full bg-seal font-medium text-white shadow-sm transition hover:brightness-110 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
-        size === "sm" ? "h-7 px-3 text-xs" : "h-9 px-4 text-sm",
+        "inline-flex shrink-0 items-center gap-1.5 rounded-md border font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+        onDark ? "border-on-dark/10 bg-surface-dark-elevated text-on-dark" : "bg-background text-foreground hover:bg-muted",
+        size === "sm" ? "h-8 px-3 text-xs" : "h-10 px-5 text-sm",
         className,
       )}
     >

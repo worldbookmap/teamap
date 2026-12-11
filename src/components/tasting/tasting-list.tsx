@@ -84,7 +84,7 @@ export function TastingList({
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97 }}
-              className="space-y-3 rounded-xl border bg-card p-4"
+              className="space-y-3 rounded-lg border bg-card p-4"
             >
               <TastingEntry t={t} label={labelOf?.(t) ?? null} admin={admin} onEdit={onEdit} onDelete={onDelete} onPhoto={setViewer} />
             </motion.li>
@@ -95,7 +95,7 @@ export function TastingList({
       <AnimatePresence>
         {viewer && (
           <motion.div
-            className="fixed inset-0 z-[60] grid place-items-center bg-black/80 p-4"
+            className="fixed inset-0 z-[60] grid place-items-center bg-surface-dark/80 p-4"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -145,7 +145,7 @@ function TastingEntry({
   return (
     <>
       <div className="flex items-center gap-3">
-        <span className="font-heading font-semibold">{formatDate(t.tasted_on)}</span>
+        <span className="font-heading font-normal">{formatDate(t.tasted_on)}</span>
         <Stars value={t.rating} />
         {label && <span className="font-zh rounded-full bg-secondary px-2 py-0.5 text-[11px] text-secondary-foreground">{label}</span>}
         {admin && (

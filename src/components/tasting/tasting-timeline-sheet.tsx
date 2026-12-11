@@ -53,7 +53,7 @@ export function TastingTimelineSheet({
         <div className="space-y-6 p-4">
           {months.map(([month, list]) => (
             <section key={month} className="space-y-2">
-              <h3 className="font-heading text-sm font-semibold text-muted-foreground">
+              <h3 className="font-heading text-sm font-normal text-muted-foreground">
                 {Number(month.slice(0, 4))}년 {Number(month.slice(5))}월
               </h3>
               <ul className="space-y-2">
@@ -69,7 +69,7 @@ export function TastingTimelineSheet({
                     >
                       <button
                         onClick={() => onOpenTea(tea.id)}
-                        className="flex w-full gap-3 rounded-xl border bg-card p-2.5 text-left transition hover:border-primary/40 hover:shadow-sm"
+                        className="flex w-full gap-3 rounded-lg border bg-card p-2.5 text-left transition hover:border-foreground/20"
                       >
                         {t.photos[0] ? (
                           // eslint-disable-next-line @next/next/no-img-element
@@ -79,7 +79,7 @@ export function TastingTimelineSheet({
                         )}
                         <div className="min-w-0 flex-1 space-y-0.5">
                           <div className="flex items-baseline gap-2">
-                            <span className="font-zh truncate font-semibold">
+                            <span className="font-zh truncate font-normal">
                               {tea.parent_id && teaById.get(tea.parent_id) && (
                                 <span className="font-normal text-muted-foreground">{teaById.get(tea.parent_id)!.name_zh} · </span>
                               )}

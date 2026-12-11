@@ -68,10 +68,10 @@ export function KindBadge({ kind, className }: { kind: GatheringKind; className?
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold tracking-wide",
+        "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium tracking-wide",
         kind === "regular"
-          ? "bg-seal text-white"
-          : "bg-amber-400 text-amber-950",
+          ? "bg-primary text-white"
+          : "bg-today text-on-today",
         className,
       )}
     >
@@ -93,7 +93,7 @@ export function CoverArt({ teas, className }: { teas: (Tea | null)[]; className?
       className={cn("relative grid place-items-center overflow-hidden", className)}
       style={{ background: `radial-gradient(120% 90% at 15% 10%, ${a}, transparent 60%), radial-gradient(100% 90% at 90% 100%, ${b}, var(--muted))` }}
     >
-      <span className="font-zh text-[3.2em] leading-none font-bold tracking-[0.2em] opacity-25 select-none" style={{ color: ink }}>
+      <span className="font-zh text-[3.2em] leading-none font-normal tracking-[0.2em] opacity-25 select-none" style={{ color: ink }}>
         茶會
       </span>
     </div>

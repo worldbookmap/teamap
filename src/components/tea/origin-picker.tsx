@@ -113,7 +113,7 @@ export function OriginPicker({
                     >
                       › <span className="font-zh">{o.detail.name_zh}</span>{" "}
                       {o.detail.name_ko || (!o.detail.name_zh && <span className="text-muted-foreground">{UNNAMED_SPOT}</span>)}
-                      {o.detail.lng != null && <MapPin className="ml-0.5 inline size-3 text-seal" />}
+                      {o.detail.lng != null && <MapPin className="ml-0.5 inline size-3 text-muted-foreground" />}
                     </button>
                   )}
                   <span className="text-muted-foreground">
@@ -170,7 +170,7 @@ export function OriginPicker({
                     setQuery("");
                   }}
                 >
-                  <span className="font-zh font-medium">{r.zh}</span>
+                  <span className="font-zh font-normal">{r.zh}</span>
                   <span>{r.ko}</span>
                   <span className="ml-auto truncate text-xs text-muted-foreground">
                     {levelLabel(r.adcode, r.level)} · {fullName(regions, r.adcode, conv).split(" ").slice(0, -1).join(" ") || countryKo(r.adcode)}
@@ -195,7 +195,7 @@ export function OriginPicker({
                     }}
                   >
                     <Icon className="size-3.5 shrink-0 translate-y-0.5 text-muted-foreground" />
-                    <span className="font-zh font-medium">{m.zh}</span>
+                    <span className="font-zh font-normal">{m.zh}</span>
                     <span>{m.ko}</span>
                     <span className="ml-auto truncate text-xs text-muted-foreground">
                       {LANDMARK_KIND_KO[m.kind ?? "mountain"]} · {regions[county] ? fullName(regions, county, conv) : ""}

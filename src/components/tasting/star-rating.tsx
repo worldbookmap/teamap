@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 export function Stars({ value, className, size }: { value: number | null; className?: string; size?: string }) {
   if (value == null) return null;
   return (
-    <span className={cn("inline-flex items-center gap-0.5 text-amber-500", className)} aria-label={`별점 ${value}점`}>
+    <span className={cn("inline-flex items-center gap-0.5 text-today", className)} aria-label={`별점 ${value}점`}>
       {[1, 2, 3, 4, 5].map((i) => (
         <StarIcon key={i} fill={Math.max(0, Math.min(1, value - i + 1))} size={size} />
       ))}
@@ -19,10 +19,10 @@ export function Stars({ value, className, size }: { value: number | null; classN
 function StarIcon({ fill, size = "size-3.5" }: { fill: number; size?: string }) {
   return (
     <span className={cn("relative inline-block", size)}>
-      <Star className={cn("absolute inset-0 text-amber-500/35", size)} />
+      <Star className={cn("absolute inset-0 text-today/35", size)} />
       {fill > 0 && (
         <span className="absolute inset-0 overflow-hidden" style={{ width: `${fill * 100}%` }}>
-          <Star className={cn("fill-current text-amber-500", size)} />
+          <Star className={cn("fill-current text-today", size)} />
         </span>
       )}
     </span>

@@ -136,11 +136,11 @@ function GatheringForm({
                 aria-checked={active}
                 onClick={() => set("kind", k)}
                 className={cn(
-                  "flex items-baseline justify-center gap-2 rounded-xl border px-3 py-2.5 text-sm transition",
+                  "flex items-baseline justify-center gap-2 rounded-lg border px-3 py-2.5 text-sm transition",
                   active
                     ? k === "regular"
-                      ? "border-seal bg-seal/10 font-semibold text-seal"
-                      : "border-amber-400 bg-amber-100/70 font-semibold text-amber-800 dark:bg-amber-400/15 dark:text-amber-200"
+                      ? "border-seal bg-secondary font-medium text-seal"
+                      : "border-today bg-today/15 font-medium text-today-ink"
                     : "hover:bg-muted",
                 )}
               >
@@ -331,7 +331,7 @@ function TeaPicker({
                   </span>
                 )}
                 <span className="min-w-0 flex-1">
-                  <span className={cn("block truncate text-sm font-medium", tea && "font-zh")}>
+                  <span className={cn("block truncate text-sm font-normal", tea && "font-zh")}>
                     {tea ? teaLabel(tea, byId) : v.name}
                   </span>
                   <span className="block truncate text-[11px] text-muted-foreground">

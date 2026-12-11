@@ -90,7 +90,7 @@ export function RegionMapsDialog({
           <>
             <DialogHeader>
               <DialogTitle className="font-heading flex items-center gap-2 text-xl">
-                <MapIcon className="size-5 text-seal" /> 참고 지도
+                <MapIcon className="size-5 text-muted-foreground" /> 참고 지도
               </DialogTitle>
               <DialogDescription>
                 {regionCode === CHINA ? (
@@ -173,7 +173,7 @@ function MapGroup({
             <li key={m.id}>
               <button
                 onClick={() => onView(m)}
-                className="group flex w-full gap-3 rounded-xl border bg-card p-2 text-left transition hover:border-primary/40 hover:shadow-sm"
+                className="group flex w-full gap-3 rounded-lg border bg-card p-2 text-left transition hover:border-foreground/20"
               >
                 <div className="grid size-20 shrink-0 place-items-center overflow-hidden rounded-lg bg-map-sea">
                   {m.images[0] ? (
@@ -259,9 +259,9 @@ function MapForm({
         <Label>지역</Label>
         {form.adcode && regions?.[form.adcode] ? (
           <div className="flex items-center gap-2 rounded-lg border bg-muted/40 px-3 py-2 text-sm">
-            <MapIcon className="size-4 text-seal" />
+            <MapIcon className="size-4 text-muted-foreground" />
             <span className="flex-1 truncate">{regionLabel(regions, conv, form.adcode)}</span>
-            <button type="button" className="text-xs text-primary hover:underline" onClick={() => set("adcode", "")}>
+            <button type="button" className="text-xs text-seal hover:underline" onClick={() => set("adcode", "")}>
               바꾸기
             </button>
           </div>
@@ -287,7 +287,7 @@ function MapForm({
                         setQuery("");
                       }}
                     >
-                      <span className="font-zh font-medium">{r.zh}</span>
+                      <span className="font-zh font-normal">{r.zh}</span>
                       <span>{r.ko}</span>
                       <span className="ml-auto truncate text-xs text-muted-foreground">
                         {r.full_ko.split(" ").slice(0, -1).join(" ") || countryKo(r.adcode)}

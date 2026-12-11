@@ -1357,7 +1357,7 @@ export function ChinaMap({
             transition={{ duration: 0.12 }}
           >
             <div className="flex items-baseline gap-2">
-              <span className="font-zh text-base font-semibold">{hovered.f.properties.name}</span>
+              <span className="font-zh text-base font-normal">{hovered.f.properties.name}</span>
               {hovered.labelKo && <span className="text-xs text-muted-foreground">{hovered.labelKo}</span>}
             </div>
             {hoveredTeas.length > 0 ? (
@@ -1375,7 +1375,7 @@ export function ChinaMap({
             ) : (
               <p className="mt-0.5 text-xs text-muted-foreground">등록된 차 없음</p>
             )}
-            {hovered.f.properties.childrenNum > 0 && <p className="mt-1 text-[11px] text-primary">클릭해서 자세히 보기 →</p>}
+            {hovered.f.properties.childrenNum > 0 && <p className="mt-1 text-[11px] text-seal">클릭해서 자세히 보기 →</p>}
           </motion.div>
         )}
       </AnimatePresence>
@@ -1453,7 +1453,7 @@ function RegionBanner({ zh, ko, big }: { zh: string; ko: string; big?: boolean }
       <div className="relative flex flex-col items-center px-4 text-center">
         <div
           className={cn(
-            "flex font-zh leading-none font-bold text-foreground",
+            "flex font-zh leading-none font-normal text-foreground",
             big ? "text-[clamp(4rem,11vh,9rem)]" : "text-[clamp(2.75rem,9vw,5.5rem)]",
           )}
           style={{ letterSpacing: "0.12em", marginRight: "-0.12em", textShadow: "0 2px 24px var(--map-sea), 0 0 2px var(--map-sea)" }}
@@ -1478,7 +1478,7 @@ function RegionBanner({ zh, ko, big }: { zh: string; ko: string; big?: boolean }
         />
         {ko && (
           <motion.div
-            className={cn("font-serif font-medium text-foreground/80", big ? "mt-5 text-4xl" : "mt-3 text-xl sm:text-2xl")}
+            className={cn("font-serif font-normal text-foreground/80", big ? "mt-5 text-4xl" : "mt-3 text-xl sm:text-2xl")}
             style={{ textShadow: "0 1px 12px var(--map-sea)" }}
             initial={{ opacity: 0, y: 8, letterSpacing: "0.6em" }}
             animate={{ opacity: 1, y: 0, letterSpacing: "0.32em" }}

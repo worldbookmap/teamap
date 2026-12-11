@@ -12,7 +12,7 @@ export function TeaSeal({ tea, className }: { tea: Pick<Tea, "name_zh" | "name_k
       style={{ background: `radial-gradient(circle at 30% 25%, ${meta.soft}, color-mix(in oklch, ${meta.soft} 70%, ${meta.color}))` }}
     >
       <div
-        className={cn("font-zh grid font-bold leading-none", chars.length > 2 ? "grid-cols-2 gap-0.5" : "")}
+        className={cn("font-zh grid font-normal leading-none", chars.length > 2 ? "grid-cols-2 gap-0.5" : "")}
         style={{ color: meta.color, fontSize: chars.length > 2 ? "1.6em" : "2.4em" }}
       >
         {chars.map((c, i) => (

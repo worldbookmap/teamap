@@ -174,7 +174,7 @@ function TeaForm({
             {conv && /\p{Script=Han}/u.test(form.maker) && !/\(/.test(form.maker) && (
               <button
                 type="button"
-                className="text-xs text-primary hover:underline"
+                className="text-xs text-seal hover:underline"
                 onClick={() => set("maker", annotateHanja(form.maker, conv))}
               >
                 한글 독음 달기
@@ -208,7 +208,7 @@ function TeaForm({
                 )}
                 style={active ? { background: m.soft, color: m.color, boxShadow: `inset 0 0 0 1.5px ${m.color}` } : undefined}
               >
-                <span className="font-zh text-base font-semibold">{m.zh}</span>
+                <span className="font-zh text-base font-normal">{m.zh}</span>
                 <span className="text-xs">{m.ko}</span>
               </button>
             );
@@ -250,7 +250,7 @@ function TeaForm({
         {conv && /\p{Script=Han}/u.test(form.description) && (
           <button
             type="button"
-            className="text-xs text-primary hover:underline"
+            className="text-xs text-seal hover:underline"
             onClick={() => set("description", annotateHanja(form.description, conv))}
           >
             설명 속 한자에 한글 독음 달기 — 예: 岩韻 → 암운(岩韻)

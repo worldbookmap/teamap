@@ -54,7 +54,7 @@ export function ImageField({ value, onChange }: { value: string[]; onChange: (v:
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={src} alt="" className="size-full object-cover" draggable={false} />
                 {i === 0 && (
-                  <span className="absolute top-1 left-1 flex items-center gap-0.5 rounded bg-seal px-1 text-[10px] text-white">
+                  <span className="absolute top-1 left-1 flex items-center gap-0.5 rounded bg-primary px-1 text-[10px] text-white">
                     <Star className="size-2.5 fill-current" /> 대표
                   </span>
                 )}
@@ -62,7 +62,7 @@ export function ImageField({ value, onChange }: { value: string[]; onChange: (v:
                   type="button"
                   aria-label="사진 삭제"
                   onClick={() => onChange(value.filter((v) => v !== src))}
-                  className="absolute top-1 right-1 rounded-full bg-black/60 p-0.5 text-white opacity-0 transition group-hover:opacity-100"
+                  className="absolute top-1 right-1 rounded-full bg-surface-dark/60 p-0.5 text-white opacity-0 transition group-hover:opacity-100"
                 >
                   <X className="size-3" />
                 </button>

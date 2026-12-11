@@ -99,7 +99,7 @@ export function TodayTeaPicker({
       <DialogContent className="flex max-h-[88dvh] flex-col gap-3 sm:max-w-lg">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Star className="size-5 fill-today text-today" /> 오늘의 차
+            <Star className="size-5 fill-today text-today-ink" /> 오늘의 차
           </DialogTitle>
           <DialogDescription>세미나에서 마실 차를 고르면 지도에서 그 산지가 강조돼요. 고른 순서가 번호가 돼요.</DialogDescription>
         </DialogHeader>
@@ -114,7 +114,7 @@ export function TodayTeaPicker({
                 onClick={() => toggle(t.id)}
                 className="group flex items-center gap-1.5 rounded-full border border-today/50 bg-today/10 py-1 pr-2 pl-1 text-xs font-medium"
               >
-                <span className="grid size-5 place-items-center rounded-full bg-today text-[11px] font-bold text-white">{i + 1}</span>
+                <span className="grid size-5 place-items-center rounded-full bg-today text-[11px] font-medium text-on-today">{i + 1}</span>
                 <span className="font-zh">{t.name_zh || t.name_ko}</span>
                 {t.name_zh && <span className="text-muted-foreground">{t.name_ko}</span>}
                 <X className="size-3 text-muted-foreground group-hover:text-foreground" />
@@ -141,7 +141,7 @@ export function TodayTeaPicker({
                   onClick={() => toggle(t.id)}
                   aria-pressed={on}
                   className={cn(
-                    "flex w-full items-center gap-2.5 rounded-xl px-2 py-1.5 text-left transition hover:bg-muted",
+                    "flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left transition hover:bg-muted",
                     product && "pl-8",
                     on && "bg-today/10 hover:bg-today/15",
                   )}
@@ -149,7 +149,7 @@ export function TodayTeaPicker({
                   <TeaThumb tea={t} className={cn("shrink-0 rounded-lg text-[8px]", product ? "size-8" : "size-10")} />
                   <span className="min-w-0 flex-1">
                     <span className="flex items-baseline gap-1.5">
-                      <span className="font-zh truncate font-semibold">{t.name_zh || t.name_ko}</span>
+                      <span className="font-zh truncate font-normal">{t.name_zh || t.name_ko}</span>
                       {t.name_zh && <span className="truncate text-sm text-muted-foreground">{t.name_ko}</span>}
                     </span>
                     <span className="flex items-center gap-1 text-[11px] text-muted-foreground">
@@ -159,8 +159,8 @@ export function TodayTeaPicker({
                   </span>
                   <span
                     className={cn(
-                      "grid size-6 shrink-0 place-items-center rounded-full border text-xs font-bold transition",
-                      on ? "border-today bg-today text-white" : "border-border text-transparent",
+                      "grid size-6 shrink-0 place-items-center rounded-full border text-xs font-medium transition",
+                      on ? "border-today bg-today text-on-today" : "border-border text-transparent",
                     )}
                   >
                     {on ? n + 1 : <Check className="size-3.5" />}
@@ -213,7 +213,7 @@ export function TodayTeaBar({
           exit={{ opacity: 0, y: fromTop ? -10 : 10 }}
           className={cn(
             // 차가 많아도 한 줄로: 넘치면 이름을 말줄임 (전체 화면 글자는 화면 너비에 맞춰 줄었다 늘었다)
-            "pointer-events-auto flex min-w-0 max-w-full flex-nowrap items-center gap-1.5 overflow-hidden rounded-2xl border border-today/40 bg-card/90 shadow-[0_8px_24px_-12px_rgb(0_0_0/0.25)] backdrop-blur-md",
+            "pointer-events-auto flex min-w-0 max-w-full flex-nowrap items-center gap-1.5 overflow-hidden rounded-lg border border-today/40 bg-card/90 shadow-sm backdrop-blur-md",
             large
               ? cn(
                   "gap-2 px-3 py-2",
@@ -227,7 +227,7 @@ export function TodayTeaBar({
               : "px-2.5 py-2 text-xs",
           )}
         >
-          <span className="flex shrink-0 items-center gap-1 font-semibold whitespace-nowrap text-today">
+          <span className="flex shrink-0 items-center gap-1 font-medium whitespace-nowrap text-today-ink">
             <Star className={cn("shrink-0 fill-today", large ? "size-[1.15em]" : "size-3.5")} />
             오늘의 차
           </span>
@@ -245,13 +245,13 @@ export function TodayTeaBar({
               )}
             >
               <span
-                className={cn("grid shrink-0 place-items-center rounded-full font-bold text-white", large ? "size-[1.6em] text-[0.8em]" : "size-5 text-[11px]")}
+                className={cn("grid shrink-0 place-items-center rounded-full font-medium text-white", large ? "size-[1.6em] text-[0.8em]" : "size-5 text-[11px]")}
                 style={{ background: CATEGORY_META[t.category].color }}
               >
                 {i + 1}
               </span>
               {/* 한국어 이름만. 모자라도 두 글자는 남기고 나머지는 말줄임 (번호만 남지 않게) */}
-              <span className="min-w-[2em] truncate font-semibold">{t.name_ko}</span>
+              <span className="min-w-[2em] truncate font-medium">{t.name_ko}</span>
             </button>
           ))}
           <Button size={large ? "icon-sm" : "icon-xs"} variant="ghost" className="shrink-0" onClick={onEdit} aria-label="오늘의 차 고치기">

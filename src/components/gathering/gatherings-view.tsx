@@ -94,14 +94,14 @@ export function GatheringsView({
             <img src={CLUB.logo} alt="" width={20} height={20} className="size-5 rounded-full bg-white object-cover ring-1 ring-border" />
             TEAGGLE CLUB <span className="font-zh tracking-[0.4em]">茶會記錄</span>
           </p>
-          <h2 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">
-            <span className="text-seal">{CLUB.name}</span> 모임 기록
+          <h2 className="font-heading text-3xl font-normal tracking-tight sm:text-4xl">
+            {CLUB.name} 모임 기록
           </h2>
           <p className="max-w-md text-sm leading-6 text-muted-foreground">
             한 잔의 차를 사이에 두고 모였던 날들. 정기모임과 벙개모임에서 함께 마신 차와 그날의 자리를 남겨 둡니다.
           </p>
         </div>
-        <dl className="grid grid-cols-4 gap-px overflow-hidden rounded-2xl border bg-border text-center md:min-w-[400px]">
+        <dl className="grid grid-cols-4 gap-px overflow-hidden rounded-lg border bg-border text-center md:min-w-[400px]">
           {[
             ["모임", stats.total, "회"],
             ["정기", stats.regular, "회"],
@@ -110,7 +110,7 @@ export function GatheringsView({
           ].map(([label, n, unit]) => (
             <div key={label} className="bg-card px-2 py-3">
               <dt className="text-[11px] text-muted-foreground">{label}</dt>
-              <dd className="font-heading text-2xl font-semibold tabular-nums">
+              <dd className="font-heading text-2xl font-normal tabular-nums">
                 {n}
                 <span className="ml-0.5 text-xs font-normal text-muted-foreground">{unit}</span>
               </dd>
@@ -120,8 +120,8 @@ export function GatheringsView({
       </header>
 
       {/* 도구 줄 */}
-      <div className="sticky top-0 z-10 -mx-4 flex flex-wrap items-center gap-2 bg-background/85 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
-        <div role="tablist" aria-label="모임 종류" className="flex rounded-full border bg-muted/60 p-0.5">
+      <div className="sticky top-0 z-10 -mx-4 flex flex-wrap items-center gap-2 bg-background px-4 py-3 sm:-mx-6 sm:px-6">
+        <div role="tablist" aria-label="모임 종류" className="flex gap-1">
           {FILTERS.map((f) => (
             <button
               key={f.id}
@@ -129,14 +129,14 @@ export function GatheringsView({
               aria-selected={filter === f.id}
               onClick={() => setFilter(f.id)}
               className={cn(
-                "relative rounded-full px-3 py-1 text-xs transition-colors",
-                filter === f.id ? "font-semibold text-foreground" : "text-muted-foreground hover:text-foreground",
+                "relative rounded-md px-3.5 py-2 text-sm font-medium transition-colors",
+                filter === f.id ? "text-foreground" : "text-muted-foreground hover:text-foreground",
               )}
             >
               {filter === f.id && (
                 <motion.span
                   layoutId="gathering-filter"
-                  className="absolute inset-0 rounded-full bg-card shadow-sm ring-1 ring-border"
+                  className="absolute inset-0 rounded-md bg-secondary"
                   transition={{ type: "spring", stiffness: 500, damping: 38 }}
                 />
               )}
@@ -145,23 +145,23 @@ export function GatheringsView({
           ))}
         </div>
         <div className="relative min-w-0 flex-1 max-sm:order-last max-sm:basis-full sm:max-w-xs">
-          <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
-            className="h-8 rounded-full bg-card pl-8 text-sm"
+            className="pl-9"
             placeholder="차·장소·메모 검색"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
         </div>
         {admin && (
-          <Button size="sm" className="ml-auto rounded-full" onClick={onAdd}>
+          <Button className="ml-auto" onClick={onAdd}>
             <Plus /> 모임 기록
           </Button>
         )}
       </div>
 
       {error ? (
-        <p className="mt-6 rounded-xl border border-dashed border-destructive/50 p-5 text-sm text-destructive">{error}</p>
+        <p className="mt-6 rounded-lg border border-dashed border-destructive/50 p-5 text-sm text-destructive">{error}</p>
       ) : loading && !gatherings.length ? (
         <div className="flex items-center justify-center gap-2 py-24 text-sm text-muted-foreground" role="status">
           <Loader2 className="size-4 animate-spin" /> 모임 기록을 불러오는 중…
@@ -173,7 +173,7 @@ export function GatheringsView({
           {years.map(([year, list]) => (
             <section key={year} className="space-y-4">
               <h3 className="flex items-baseline gap-3">
-                <span className="font-heading text-2xl font-bold tabular-nums">{year}</span>
+                <span className="font-heading text-2xl font-normal tabular-nums">{year}</span>
                 <span className="font-zh text-sm tracking-[0.3em] text-muted-foreground">{ganzhi(year)}年</span>
                 <span className="h-px flex-1 self-center bg-border" />
                 <span className="text-xs text-muted-foreground">{list.length}번</span>
@@ -234,7 +234,7 @@ function GatheringCard({
       <button
         onClick={() => onOpen(g.id)}
         className={cn(
-          "group flex w-full flex-col overflow-hidden rounded-2xl border bg-card text-left shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+          "group flex w-full flex-col overflow-hidden rounded-lg border bg-card text-left transition duration-300 hover:border-foreground/20 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
           featured && "md:grid md:grid-cols-[1.35fr_1fr]",
         )}
       >
@@ -253,16 +253,16 @@ function GatheringCard({
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/35 to-transparent" />
 
           {/* 달력 한 장 같은 날짜 */}
-          <div className="absolute top-3 left-3 flex w-14 flex-col items-center overflow-hidden rounded-xl bg-card/95 shadow-md ring-1 ring-black/5 backdrop-blur">
-            <span className="w-full bg-seal py-0.5 text-center text-[10px] font-semibold tracking-wider text-white">
+          <div className="absolute top-3 left-3 flex w-14 flex-col items-center overflow-hidden rounded-lg bg-card/95 shadow-md ring-1 ring-black/5 backdrop-blur">
+            <span className="w-full bg-primary py-0.5 text-center text-[10px] font-medium tracking-wider text-white">
               {p.m}월
             </span>
-            <span className="font-heading text-2xl leading-8 font-bold tabular-nums">{p.d}</span>
+            <span className="font-heading text-2xl leading-8 font-normal tabular-nums">{p.d}</span>
             <span className="pb-1 text-[10px] text-muted-foreground">{p.wd}요일</span>
           </div>
           <KindBadge kind={g.kind} className="absolute top-3 right-3 shadow-sm" />
           {g.photos.length > 1 && (
-            <span className="absolute right-3 bottom-3 flex items-center gap-1 rounded-full bg-black/55 px-2 py-0.5 text-[11px] text-white backdrop-blur">
+            <span className="absolute right-3 bottom-3 flex items-center gap-1 rounded-full bg-surface-dark/55 px-2 py-0.5 text-[11px] text-white backdrop-blur">
               <Images className="size-3" /> {g.photos.length}
             </span>
           )}
@@ -272,7 +272,7 @@ function GatheringCard({
           {g.title && <p className="text-xs font-medium text-seal">{label}</p>}
           <h4
             className={cn(
-              "font-heading leading-snug font-semibold",
+              "font-heading leading-snug font-normal",
               featured ? "line-clamp-2 text-xl md:text-2xl" : "line-clamp-1 text-lg",
             )}
           >
@@ -282,7 +282,7 @@ function GatheringCard({
             <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
               {g.place && (
                 <span className="flex min-w-0 items-center gap-1">
-                  <MapPin className="size-3.5 shrink-0 text-seal" />
+                  <MapPin className="size-3.5 shrink-0 text-muted-foreground" />
                   <span className="truncate">{g.place}</span>
                 </span>
               )}
@@ -328,12 +328,12 @@ function GatheringCard({
 function Empty({ searching, admin, onAdd }: { searching: boolean; admin: boolean; onAdd: () => void }) {
   return (
     <div className="flex flex-col items-center gap-4 py-20 text-center">
-      <span className="font-zh text-6xl font-bold tracking-[0.3em] text-border">茶會</span>
+      <span className="font-zh text-6xl font-normal tracking-[0.3em] text-border">茶會</span>
       <p className="text-sm text-muted-foreground">
         {searching ? "조건에 맞는 모임이 없어요." : "아직 기록된 모임이 없어요. 첫 모임을 남겨 볼까요?"}
       </p>
       {admin && !searching && (
-        <Button className="rounded-full" onClick={onAdd}>
+        <Button onClick={onAdd}>
           <Plus /> 첫 모임 기록하기
         </Button>
       )}

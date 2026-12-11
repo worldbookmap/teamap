@@ -149,7 +149,7 @@ function TeaDetail({
 
   return (
     <div>
-      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-t-xl bg-muted">
+      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-t-lg bg-muted">
         {/* 처음 열릴 때 사진이 살짝 확대된 채로 들어와 제자리로 */}
         <motion.div
           className="absolute inset-0"
@@ -236,7 +236,7 @@ function TeaDetail({
             )}
           </div>
           <DialogTitle className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <span className="font-zh text-3xl font-bold tracking-wide dark:brightness-[1.9] dark:saturate-[0.9]" style={{ color: meta.color }}>
+            <span className="font-zh text-3xl font-normal tracking-wide dark:brightness-[1.9] dark:saturate-[0.9]" style={{ color: meta.color }}>
               {tea.name_zh}
             </span>
             {tea.name_zh_trad && tea.name_zh_trad !== tea.name_zh && (
@@ -314,11 +314,11 @@ function TeaDetail({
                     <li key={p.id}>
                       <button
                         onClick={() => product.onOpen(p.id)}
-                        className="flex w-full gap-3 rounded-xl border bg-card p-2.5 text-left transition hover:border-primary/40 hover:shadow-sm"
+                        className="flex w-full gap-3 rounded-lg border bg-card p-2.5 text-left transition hover:border-foreground/20"
                       >
                         <TeaThumb tea={p} className="size-14 shrink-0 rounded-lg text-[10px]" />
                         <div className="min-w-0 flex-1 space-y-0.5">
-                          <div className="font-zh truncate font-semibold">{p.name_zh || p.name_ko}</div>
+                          <div className="font-zh truncate font-normal">{p.name_zh || p.name_ko}</div>
                           {p.name_ko && p.name_ko !== p.name_zh && (
                             <div className="truncate text-xs text-muted-foreground">{p.name_ko}</div>
                           )}
@@ -343,7 +343,7 @@ function TeaDetail({
                 <h3 className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium tracking-wider text-muted-foreground">
                   산지 · 産地
                   {tea.origins.length > 1 && (
-                    <span className="rounded-full bg-seal/10 px-2 py-0.5 tracking-normal text-seal">
+                    <span className="rounded-full bg-secondary px-2 py-0.5 tracking-normal text-seal">
                       같은 차가 {tea.origins.length}곳에서 나요 · 지도에서 점선으로 이어져요
                     </span>
                   )}
@@ -363,14 +363,14 @@ function TeaDetail({
                             onClick={() => onShowOrigin(o)}
                             className="flex items-center gap-1 rounded-full border px-2.5 py-1 text-sm transition hover:border-primary hover:bg-secondary"
                           >
-                            <MapPin className="size-3.5 text-seal" />
+                            <MapPin className="size-3.5 text-muted-foreground" />
                             <span className="text-muted-foreground">{parents}</span>
-                            <span className="font-zh font-medium">{o.name_zh}</span>
+                            <span className="font-zh font-normal">{o.name_zh}</span>
                             <span>{o.name_ko}</span>
                             {o.detail && (
                               <>
                                 <span className="text-muted-foreground">›</span>
-                                <span className="font-zh font-medium">{o.detail.name_zh}</span>
+                                <span className="font-zh font-normal">{o.detail.name_zh}</span>
                                 <span>{o.detail.name_ko || (!o.detail.name_zh && "📍")}</span>
                               </>
                             )}
@@ -381,16 +381,16 @@ function TeaDetail({
                     // 같은 구역의 여러 산지에서 나는 차: 한 묶음으로, 산지마다 눌러서 지도에서 보기
                     return (
                       <li key={o.adcode} className="w-full">
-                        <div className="rounded-xl border border-seal/30 bg-seal/[0.04] px-3 py-2 text-sm">
+                        <div className="rounded-lg border border-seal/30 bg-seal/[0.04] px-3 py-2 text-sm">
                           <button
                             onClick={() => onShowOrigin({ ...o, detail: undefined })}
                             className="flex flex-wrap items-center gap-1 text-left hover:text-primary"
                           >
-                            <MapPin className="size-3.5 text-seal" />
+                            <MapPin className="size-3.5 text-muted-foreground" />
                             <span className="text-muted-foreground">{parents}</span>
-                            <span className="font-zh font-medium">{o.name_zh}</span>
+                            <span className="font-zh font-normal">{o.name_zh}</span>
                             <span>{o.name_ko}</span>
-                            <span className="ml-1 rounded-full bg-seal/10 px-1.5 text-[11px] font-medium text-seal">
+                            <span className="ml-1 rounded-full bg-secondary px-1.5 text-[11px] font-medium text-seal">
                               같은 차 · {group.length}곳에서
                             </span>
                           </button>
@@ -403,8 +403,8 @@ function TeaDetail({
                                 >
                                   {g.detail ? (
                                     <>
-                                      {g.detail.lng != null && <MapPin className="size-3 text-seal" />}
-                                      <span className="font-zh font-medium">{g.detail.name_zh}</span>
+                                      {g.detail.lng != null && <MapPin className="size-3 text-muted-foreground" />}
+                                      <span className="font-zh font-normal">{g.detail.name_zh}</span>
                                       <span>{g.detail.name_ko || (!g.detail.name_zh && UNNAMED_SPOT)}</span>
                                     </>
                                   ) : (
@@ -431,7 +431,7 @@ function TeaDetail({
             {theteaEntry && (
               <button
                 onClick={() => tasting.onTabChange("thetea")}
-                className="flex w-full items-center gap-2 rounded-lg border px-3 py-2.5 text-left text-sm transition hover:border-primary/40 hover:bg-muted/40"
+                className="flex w-full items-center gap-2 rounded-lg border px-3 py-2.5 text-left text-sm transition hover:border-foreground/20 hover:bg-muted/40"
               >
                 <BookOpen className="size-4 shrink-0 text-primary" />
                 <span className="min-w-0 flex-1">
@@ -456,7 +456,7 @@ function TeaDetail({
                         onClick={() => club.onOpen(g.id)}
                         className="flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-sm transition hover:border-seal/50 hover:bg-seal/5"
                       >
-                        <Users className="size-3.5 text-seal" />
+                        <Users className="size-3.5 text-muted-foreground" />
                         <span className="tabular-nums">{g.held_on.replaceAll("-", ".")}</span>
                         <span className="text-muted-foreground">
                           {g.title || (g.kind === "regular" ? "정기모임" : "벙개모임")}

@@ -123,7 +123,7 @@ export function RegionSearch({
               }}
               placeholder="지역·향진·차 마을 찾기 — 항주, 이무, 노반장…"
               aria-label="지역 검색"
-              className="h-9 w-full rounded-lg border bg-card/95 pr-8 pl-8 text-base shadow-sm sm:text-sm backdrop-blur outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="h-10 w-full rounded-md border bg-card/95 pr-8 pl-8 text-base shadow-sm sm:text-sm backdrop-blur outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/15"
             />
             <button
               type="button"
@@ -155,11 +155,11 @@ export function RegionSearch({
                           return <Icon className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />;
                         })()
                       ) : (
-                        <MapPin className={cn("mt-0.5 size-3.5 shrink-0", e.kind === "region" ? "text-seal" : "text-muted-foreground")} />
+                        <MapPin className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
                       )}
                       <span className="min-w-0 flex-1">
                         <span className="flex items-baseline gap-1.5">
-                          <span className="font-zh font-medium">{e.item.zh}</span>
+                          <span className="font-zh font-normal">{e.item.zh}</span>
                           <span>{e.item.ko}</span>
                           <span className="ml-auto shrink-0 text-[10px] text-muted-foreground">
                             {e.kind === "region"

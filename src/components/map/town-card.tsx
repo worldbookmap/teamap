@@ -52,13 +52,13 @@ export function TownCard({
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: -6, scale: 0.98 }}
       transition={{ duration: 0.18 }}
-      className="w-[min(20rem,calc(100vw-1.5rem))] rounded-xl border bg-card/95 p-3 shadow-lg backdrop-blur"
+      className="w-[min(20rem,calc(100vw-1.5rem))] rounded-lg border bg-card/95 p-3 shadow-lg backdrop-blur"
     >
       <div className="flex items-start gap-2">
-        <MapPin className="mt-1 size-4 shrink-0 text-seal" />
+        <MapPin className="mt-1 size-4 shrink-0 text-muted-foreground" />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-baseline gap-x-2">
-            <span className="font-zh text-lg font-bold">{town.zh}</span>
+            <span className="font-zh text-lg font-normal">{town.zh}</span>
             <span className="font-heading">{town.ko}</span>
             <span className="rounded bg-muted px-1.5 py-px text-[10px] text-muted-foreground">
               {town.landmark ? LANDMARK_KIND_KO[town.landmark.kind] : "향·진"}

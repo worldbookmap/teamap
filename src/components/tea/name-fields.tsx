@@ -60,7 +60,7 @@ export function NameFields({
             {conv && value.name_zh && (
               <button
                 type="button"
-                className="text-xs text-primary hover:underline"
+                className="text-xs text-seal hover:underline"
                 onClick={() => {
                   setManual((m) => ({ ...m, trad: false }));
                   onChange({ ...value, name_zh_trad: conv.traditionalize(value.name_zh) });

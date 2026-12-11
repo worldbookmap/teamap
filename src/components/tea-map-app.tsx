@@ -534,7 +534,7 @@ export function TeaMapApp() {
   };
 
   return (
-    <div className={cn("paper-grain flex flex-col", presenting ? "h-dvh overflow-hidden" : "min-h-dvh lg:h-dvh lg:overflow-hidden")}>
+    <div className={cn("flex flex-col", presenting ? "h-dvh overflow-hidden" : "min-h-dvh lg:h-dvh lg:overflow-hidden")}>
       <AnimatePresence>
         {landing && (
           <Landing
@@ -632,7 +632,7 @@ export function TeaMapApp() {
                 title={!todayTeas.length ? "오늘의 차 고르기" : todayShown ? "오늘의 차 숨기기" : "오늘의 차 보기"}
                 className={cn(todayTeas.length > 0 && todayShown && "bg-today/15 hover:bg-today/25")}
               >
-                <Star className={cn("text-today", todayTeas.length > 0 && todayShown && "fill-today")} />
+                <Star className={cn("text-today-ink", todayTeas.length > 0 && todayShown && "fill-today")} />
               </Button>
             }
           />
@@ -710,7 +710,7 @@ export function TeaMapApp() {
                   {i > 0 && <ChevronRight className="size-3.5 text-muted-foreground" />}
                   <button
                     onClick={() => (code === regionCode ? null : goTo(code))}
-                    className={cn("rounded px-1 hover:bg-muted", code === regionCode && "font-semibold text-primary")}
+                    className={cn("rounded px-1 text-muted-foreground hover:bg-muted", code === regionCode && "font-medium text-foreground")}
                   >
                     {/* 한글 독음을 먼저, 한자는 작게 */}
                     {code === CHINA ? "전체" : (conv?.toHangul(regionName(code)) ?? "")}
@@ -757,7 +757,7 @@ export function TeaMapApp() {
         </section>
 
         {/* 목록 */}
-        <aside className={cn("flex-col bg-card/50 lg:min-h-0 lg:w-[420px] lg:flex-none", presenting ? "hidden" : "flex")}>
+        <aside className={cn("flex-col bg-background lg:min-h-0 lg:w-[420px] lg:flex-none", presenting ? "hidden" : "flex")}>
           <div className="space-y-3.5 border-b border-border/70 p-5">
             <AnimatePresence mode="wait">
               <motion.div
@@ -768,7 +768,7 @@ export function TeaMapApp() {
                 transition={{ duration: 0.2 }}
               >
                 <div className="flex items-baseline gap-2">
-                  <h2 className="font-zh text-[1.75rem] leading-tight font-semibold tracking-tight">{curName}</h2>
+                  <h2 className="font-zh text-[1.75rem] leading-tight font-normal tracking-tight">{curName}</h2>
                   <span className="text-sm font-medium text-muted-foreground">
                     {regionCode === CHINA ? "중국 · 대만 · 일본" : conv?.toHangul(curName)}
                   </span>
@@ -780,7 +780,7 @@ export function TeaMapApp() {
             <div className="relative">
               <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground" />
               <Input
-                className="h-10 rounded-full border-transparent bg-muted pl-10 shadow-none focus-visible:border-ring focus-visible:bg-card"
+                className="pl-10"
                 placeholder="차·지역 검색 (용정, 龍井, 龙井…)"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
@@ -855,7 +855,7 @@ export function TeaMapApp() {
                   <li className="pt-1 lg:hidden">
                     <Button
                       variant="outline"
-                      className="w-full rounded-xl bg-card"
+                      className="w-full"
                       onClick={() => setShown({ key: listKey, n: mobileLimit + MOBILE_PAGE * 2 })}
                     >
                       더보기
@@ -894,7 +894,7 @@ export function TeaMapApp() {
         <DialogContent className="max-h-[85dvh] overflow-y-auto sm:max-w-xl">
           <DialogHeader>
             <DialogTitle className="flex items-baseline gap-2">
-              <span className="font-zh text-2xl font-bold">{countList && regionName(countList.code)}</span>
+              <span className="font-zh text-2xl font-normal">{countList && regionName(countList.code)}</span>
               <span className="font-heading text-lg text-muted-foreground">
                 {countList && conv?.toHangul(regionName(countList.code))}
               </span>
@@ -1150,7 +1150,7 @@ function Header({
 }) {
   const { resolvedTheme, setTheme } = useTheme();
   return (
-    <header className="relative z-30 flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border/70 bg-background/80 px-4 py-2 backdrop-blur-xl backdrop-saturate-150 sm:px-5">
+    <header className="relative z-30 flex flex-wrap items-center gap-x-4 gap-y-2 border-b bg-background px-4 py-2 sm:min-h-16 sm:px-5">
       <button
         type="button"
         onClick={onHome}
@@ -1168,10 +1168,10 @@ function Header({
           className="size-9 shrink-0 rounded-full bg-white object-cover ring-1 ring-border"
         />
         <div className="min-w-0 leading-none">
-          <h1 className="truncate font-display text-[1.9rem] leading-[0.9] tracking-tight whitespace-nowrap">
+          <h1 className="truncate font-display text-[1.6rem] sm:text-[2rem] leading-[0.9] whitespace-nowrap">
             Teaggle<span className="text-seal">.</span>
           </h1>
-          <p className="mt-0.5 truncate text-[10px] font-medium tracking-[0.18em] whitespace-nowrap text-muted-foreground uppercase">
+          <p className="mt-1.5 truncate text-[10px] font-medium tracking-[0.18em] whitespace-nowrap text-muted-foreground uppercase">
             Tea map <span className="font-zh tracking-[0.25em] max-sm:hidden">· 中國茶地圖</span>
           </p>
         </div>
@@ -1179,7 +1179,7 @@ function Header({
 
       <ViewTabs view={view} onView={onView} gatheringCount={gatheringCount} />
 
-      <div className="ml-auto flex items-center gap-1.5">
+      <div className="ml-auto flex items-center gap-0.5 sm:gap-1.5">
         {me?.store === "local" && (
           <Tooltip>
             <TooltipTrigger asChild>
@@ -1194,11 +1194,11 @@ function Header({
           <Button
             size="sm"
             variant="ghost"
-            className="gap-1 px-1.5 sm:px-2.5"
+            className="gap-1 px-1 sm:px-2.5"
             onClick={onUpdates}
             aria-label={`${formatDate(CHANGELOG[0].date)} 업데이트 보기`}
           >
-            <Sparkles className="text-seal" />
+            <Sparkles className="text-muted-foreground" />
             <span className="text-xs text-muted-foreground">
               {CHANGELOG[0].date.slice(5).replace("-", ".")}
               <span className="hidden sm:inline"> 업데이트</span>
@@ -1209,20 +1209,20 @@ function Header({
           size="sm"
           variant="outline"
           onClick={onToday}
-          className={cn(todayCount > 0 && "border-today/60 bg-today/10 hover:bg-today/15")}
+          className={cn("max-sm:px-2", todayCount > 0 && "border-today/60 bg-today/10 hover:bg-today/15")}
           aria-label="오늘의 차 고르기"
         >
-          <Star className={cn("text-today", todayCount > 0 && "fill-today")} />
+          <Star className={cn("text-today-ink", todayCount > 0 && "fill-today")} />
           <span className="hidden sm:inline">오늘의 차</span>
-          {todayCount > 0 && <span className="font-semibold text-today">{todayCount}</span>}
+          {todayCount > 0 && <span className="font-medium text-today-ink">{todayCount}</span>}
         </Button>
-        <Button size="sm" variant="outline" onClick={onTimeline}>
+        <Button size="sm" variant="outline" className="max-sm:px-2" onClick={onTimeline}>
           <CupSoda /> <span className="hidden sm:inline">마신 기록</span>
           {drunkCount > 0 && <span className="text-seal">{drunkCount}</span>}
         </Button>
         {admin && (
-          <Button size="sm" onClick={onAdd}>
-            <Plus /> 차 등록
+          <Button size="sm" className="max-sm:px-2" aria-label="차 등록" onClick={onAdd}>
+            <Plus /> <span className="max-sm:hidden">차 등록</span>
           </Button>
         )}
         <Button
@@ -1240,7 +1240,7 @@ function Header({
               <LogOut />
             </Button>
           ) : (
-            <Button size="sm" variant="ghost" onClick={onLogin} aria-label="관리자 로그인">
+            <Button size="sm" variant="ghost" className="max-sm:px-2" onClick={onLogin} aria-label="관리자 로그인">
               <LogIn /> <span className="hidden sm:inline">관리자</span>
             </Button>
           ))}
@@ -1256,7 +1256,7 @@ function ViewTabs({ view, onView, gatheringCount }: { view: View; onView: (v: Vi
     { id: "club" as const, label: "티끌 모임", icon: Users },
   ];
   return (
-    <div role="tablist" aria-label="화면" className="flex rounded-full bg-muted p-1 max-sm:order-last max-sm:w-full">
+    <div role="tablist" aria-label="화면" className="flex gap-1 max-sm:order-last max-sm:w-full">
       {tabs.map(({ id, label, icon: Icon }) => {
         const active = view === id;
         return (
@@ -1266,18 +1266,18 @@ function ViewTabs({ view, onView, gatheringCount }: { view: View; onView: (v: Vi
             aria-selected={active}
             onClick={() => onView(id)}
             className={cn(
-              "relative flex items-center justify-center gap-1.5 rounded-full px-4 py-1.5 text-[13px] font-medium transition-colors max-sm:flex-1",
-              active ? "font-semibold text-foreground" : "text-muted-foreground hover:text-foreground",
+              "relative flex items-center justify-center gap-1.5 rounded-md px-3.5 py-2 text-sm font-medium transition-colors max-sm:flex-1",
+              active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
             )}
           >
             {active && (
               <motion.span
                 layoutId="view-tab"
-                className="absolute inset-0 rounded-full bg-card shadow-sm ring-1 ring-border"
+                className="absolute inset-0 rounded-md bg-secondary"
                 transition={{ type: "spring", stiffness: 500, damping: 38 }}
               />
             )}
-            <Icon className={cn("relative size-3.5", active && id === "club" && "text-seal", active && id === "map" && "text-primary")} />
+            <Icon className="relative size-3.5" />
             <span className="relative">{label}</span>
             {id === "club" && gatheringCount > 0 && (
               <span className={cn("relative text-xs font-normal tabular-nums", "text-muted-foreground")}>{gatheringCount}</span>
@@ -1309,7 +1309,7 @@ function FilterChip({
       className={cn(
         "flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition",
         active ? "border-transparent" : "border-border/80 bg-card text-foreground/80 hover:border-foreground/20 hover:text-foreground",
-        active && !color && "bg-primary text-primary-foreground",
+        active && !color && "bg-accent text-accent-foreground",
       )}
       style={active && color ? { background: soft, color, boxShadow: `inset 0 0 0 1px ${color}` } : undefined}
     >
@@ -1322,7 +1322,7 @@ function Legend({ large }: { large?: boolean }) {
   return (
     <div
       className={cn(
-        "absolute bottom-3 left-3 hidden origin-bottom-left flex-col gap-1 rounded-xl border border-border/70 bg-card/85 px-3 py-2.5 text-xs shadow-[0_8px_24px_-12px_rgb(0_0_0/0.15)] backdrop-blur-md sm:flex",
+        "absolute bottom-3 left-3 hidden origin-bottom-left flex-col gap-1 rounded-lg border border-border/70 bg-card/85 px-3 py-2.5 text-xs shadow-sm backdrop-blur-md sm:flex",
         large && "scale-150",
       )}
     >
@@ -1340,7 +1340,7 @@ function Legend({ large }: { large?: boolean }) {
 
 function Footer() {
   return (
-    <footer className="shrink-0 border-t border-border/70 bg-background/80 px-4 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] backdrop-blur-xl">
+    <footer className="shrink-0 border-t border-surface-dark bg-surface-dark px-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] text-on-dark dark:border-border">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:justify-between">
         {/* 운영 클럽 */}
         <a href={CLUB.url} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-2.5">
@@ -1349,19 +1349,19 @@ function Footer() {
             alt=""
             width={32}
             height={32}
-            className="size-7 rounded-full bg-white object-cover ring-1 ring-border transition group-hover:ring-seal/50"
+            className="size-7 rounded-full bg-white object-cover ring-1 ring-on-dark/20"
           />
           <span className="leading-tight">
-            <span className="block text-[10px] text-muted-foreground">이 지도를 운영하는 차 모임</span>
-            <span className="text-sm font-semibold">
-              <span className="text-seal">{CLUB.name}</span> {CLUB.en}
+            <span className="block text-[10px] text-on-dark-soft">이 지도를 운영하는 차 모임</span>
+            <span className="text-sm font-medium">
+              {CLUB.name} {CLUB.en}
             </span>
           </span>
         </a>
         <div className="flex items-center gap-3">
-          <ClubFollowButton size="sm" />
-          <span className="text-[11px] text-muted-foreground">
-            만든이 <b className="font-medium text-foreground">고릴라닷컴</b>
+          <ClubFollowButton size="sm" onDark />
+          <span className="text-[11px] text-on-dark-soft">
+            만든이 <b className="font-medium text-on-dark">고릴라닷컴</b>
           </span>
         </div>
       </div>

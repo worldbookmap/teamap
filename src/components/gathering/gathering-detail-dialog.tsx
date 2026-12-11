@@ -76,7 +76,7 @@ function Detail({
       {g.photos.length ? (
         <PhotoCarousel photos={g.photos} />
       ) : (
-        <CoverArt teas={drunk.map((t) => t.tea)} className="aspect-[16/7] w-full rounded-t-xl text-3xl" />
+        <CoverArt teas={drunk.map((t) => t.tea)} className="aspect-[16/7] w-full rounded-t-lg text-3xl" />
       )}
 
       <div className="space-y-6 p-6">
@@ -86,7 +86,7 @@ function Detail({
             <span className="font-zh text-xs tracking-[0.3em] text-muted-foreground">{KIND_META[g.kind].zh}</span>
           </div>
           {g.title && <p className="text-sm font-medium text-seal">{label}</p>}
-          <DialogTitle className="font-heading text-2xl leading-snug font-bold sm:text-3xl">{g.title || label}</DialogTitle>
+          <DialogTitle className="font-heading text-2xl leading-snug font-normal sm:text-3xl">{g.title || label}</DialogTitle>
           <DialogDescription asChild>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
               <span className="font-medium text-foreground tabular-nums">{formatHeld(g.held_on)}</span>
@@ -97,7 +97,7 @@ function Detail({
               )}
               {g.place && (
                 <span className="flex items-center gap-1">
-                  <MapPin className="size-3.5 text-seal" /> {g.place}
+                  <MapPin className="size-3.5 text-muted-foreground" /> {g.place}
                 </span>
               )}
             </div>
@@ -121,16 +121,16 @@ function Detail({
                   {t.tea ? (
                     <button
                       onClick={() => onOpenTea(t.tea!.id)}
-                      className="group flex w-full items-center gap-3 rounded-xl border bg-card p-2 text-left transition hover:border-primary/40 hover:shadow-sm"
+                      className="group flex w-full items-center gap-3 rounded-lg border bg-card p-2 text-left transition hover:border-foreground/20"
                     >
                       <span className="relative shrink-0">
                         <TeaThumb tea={t.tea} className="size-12 rounded-lg text-[9px]" />
-                        <span className="absolute -top-1.5 -left-1.5 grid size-5 place-items-center rounded-full bg-foreground text-[10px] font-semibold text-background tabular-nums">
+                        <span className="absolute -top-1.5 -left-1.5 grid size-5 place-items-center rounded-full bg-foreground text-[10px] font-medium text-background tabular-nums">
                           {i + 1}
                         </span>
                       </span>
                       <span className="min-w-0 flex-1 space-y-0.5">
-                        <span className="block truncate font-semibold">
+                        <span className="block truncate font-medium">
                           <span className="font-zh">{teaLabel(t.tea, byId)}</span>
                           {t.note && <span className="ml-1 text-sm font-medium text-seal">{t.note}</span>}
                         </span>
@@ -142,10 +142,10 @@ function Detail({
                       <ChevronRight className="size-4 shrink-0 text-muted-foreground transition group-hover:translate-x-0.5" />
                     </button>
                   ) : (
-                    <div className="flex items-center gap-3 rounded-xl border border-dashed p-2">
+                    <div className="flex items-center gap-3 rounded-lg border border-dashed p-2">
                       <span className="relative grid size-12 shrink-0 place-items-center rounded-lg bg-muted text-muted-foreground">
                         <Leaf className="size-5" />
-                        <span className="absolute -top-1.5 -left-1.5 grid size-5 place-items-center rounded-full bg-foreground text-[10px] font-semibold text-background tabular-nums">
+                        <span className="absolute -top-1.5 -left-1.5 grid size-5 place-items-center rounded-full bg-foreground text-[10px] font-medium text-background tabular-nums">
                           {i + 1}
                         </span>
                       </span>
@@ -166,7 +166,7 @@ function Detail({
             <h3 className="text-xs font-medium tracking-wider text-muted-foreground">
               메모 <span className="font-zh">茶記</span>
             </h3>
-            <p className="rounded-xl border-l-2 border-seal/60 bg-muted/50 px-4 py-3 leading-7 whitespace-pre-line text-foreground/90">
+            <p className="rounded-lg border-l-2 border-seal/60 bg-muted/50 px-4 py-3 leading-7 whitespace-pre-line text-foreground/90">
               {g.note}
             </p>
           </section>
@@ -213,7 +213,7 @@ function PhotoCarousel({ photos }: { photos: string[] }) {
 
   return (
     <div className="space-y-2">
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-t-xl bg-black sm:aspect-[16/10]">
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-t-lg bg-surface-dark sm:aspect-[16/10]">
         <AnimatePresence initial={false}>
           <motion.img
             key={`bg-${src}`}
@@ -262,7 +262,7 @@ function PhotoCarousel({ photos }: { photos: string[] }) {
             >
               <ChevronRight />
             </Button>
-            <span className="absolute right-3 bottom-3 rounded-full bg-black/55 px-2 py-0.5 text-[11px] text-white tabular-nums backdrop-blur">
+            <span className="absolute right-3 bottom-3 rounded-full bg-surface-dark/55 px-2 py-0.5 text-[11px] text-white tabular-nums backdrop-blur">
               {index + 1} / {photos.length}
             </span>
           </>

@@ -269,7 +269,7 @@ function Article({ article, onNavigate }: { article: TheteaArticle; onNavigate: 
         )}
         <div className="min-w-0 space-y-1">
           <div className="flex flex-wrap items-baseline gap-x-2">
-            <h3 className="font-heading text-lg font-semibold">{article.title}</h3>
+            <h3 className="font-heading text-lg font-normal">{article.title}</h3>
             {THETEA_GROUPS[article.category] && (
               <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] text-muted-foreground">{THETEA_GROUPS[article.category]}</span>
             )}

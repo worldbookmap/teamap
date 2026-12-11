@@ -161,7 +161,7 @@ function DetailForm({
             <button
               type="button"
               disabled={!ko}
-              className="flex items-center gap-0.5 text-xs text-primary hover:underline disabled:opacity-40"
+              className="flex items-center gap-0.5 text-xs text-seal hover:underline disabled:opacity-40"
               onClick={() => setPicking((p) => !p)}
             >
               <ArrowUp className="size-3" /> 한자로
@@ -276,7 +276,7 @@ function DetailForm({
       <div className="space-y-1.5">
         <Label className="flex items-center justify-between">
           <span className="flex items-center gap-1">
-            <MapPin className="size-3.5 text-seal" /> 지도 위치 <span className="font-normal text-muted-foreground">(선택, 눌러서 찍기)</span>
+            <MapPin className="size-3.5 text-muted-foreground" /> 지도 위치 <span className="font-normal text-muted-foreground">(선택, 눌러서 찍기)</span>
           </span>
           {pos && (
             <button type="button" className="text-xs text-muted-foreground hover:text-destructive" onClick={() => setPos(null)}>

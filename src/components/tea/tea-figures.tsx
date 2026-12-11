@@ -43,7 +43,7 @@ export function TeaFigures({ figures }: { figures: TeaFigure[] }) {
         <DialogContent className="gap-0 overflow-hidden p-0 sm:max-w-3xl">
           {cur && (
             <>
-              <div className="relative grid max-h-[75dvh] place-items-center bg-black">
+              <div className="relative grid max-h-[75dvh] place-items-center bg-surface-dark">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={cur.src} alt={cur.caption} className="max-h-[75dvh] w-full object-contain" />
                 {figures.length > 1 && (
@@ -66,7 +66,7 @@ export function TeaFigures({ figures }: { figures: TeaFigure[] }) {
                     >
                       <ChevronRight />
                     </Button>
-                    <span className="absolute right-3 bottom-3 rounded-full bg-black/55 px-2 py-0.5 text-[11px] text-white tabular-nums backdrop-blur">
+                    <span className="absolute right-3 bottom-3 rounded-full bg-surface-dark/55 px-2 py-0.5 text-[11px] text-white tabular-nums backdrop-blur">
                       {open! + 1} / {figures.length}
                     </span>
                   </>
