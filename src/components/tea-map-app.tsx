@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, ChevronLeft, ChevronRight, CupSoda, Loader2, LogIn, LogOut, Map as MapIcon, Moon, Plus, Search, Sparkles, Star, Sun, Users } from "lucide-react";
+import { CalendarDays, ChevronDown, ChevronLeft, ChevronRight, CupSoda, Loader2, LogIn, LogOut, Map as MapIcon, Moon, Plus, Search, Sparkles, Star, Sun, Users } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
@@ -12,6 +12,7 @@ import { GatheringDetailDialog } from "@/components/gathering/gathering-detail-d
 import { GatheringFormDialog } from "@/components/gathering/gathering-form-dialog";
 import { regularOrdinals } from "@/components/gathering/gathering-utils";
 import { GatheringsView } from "@/components/gathering/gatherings-view";
+import { DahoeView } from "@/components/dahoe/dahoe-view";
 import { ChinaMap } from "@/components/map/china-map";
 import { RegionSearch } from "@/components/map/region-search";
 import { TownCard } from "@/components/map/town-card";
@@ -42,7 +43,7 @@ import { cn } from "@/lib/utils";
 
 type Me = Awaited<ReturnType<typeof api.me>>;
 /** 맨 위 탭: 차 지도 · 티끌 모임 */
-type View = "map" | "club";
+type View = "map" | "club" | "dahoe";
 /** 브라우저 방문 기록·주소에 남기는 화면 상태 */
 interface NavState {
   view: View;
@@ -63,7 +64,7 @@ function navUrl(n: NavState) {
   if (n.detailId) q.set("tea", n.detailId);
   if (n.gatheringId) q.set("gathering", n.gatheringId);
   const qs = q.toString();
-  return `${window.location.pathname}${qs ? `?${qs}` : ""}${n.view === "club" ? "#club" : ""}`;
+  return `${window.location.pathname}${qs ? `?${qs}` : ""}${n.view === "map" ? "" : `#${n.view}`}`;
 }
 function navFromUrl(loc: Location): NavState {
   const q = new URLSearchParams(loc.search);
@@ -72,7 +73,7 @@ function navFromUrl(loc: Location): NavState {
     return v && /^\d{6}(_\w+)?$/.test(v) ? v : null;
   };
   return {
-    view: loc.hash === "#club" ? "club" : "map",
+    view: loc.hash === "#club" ? "club" : loc.hash === "#dahoe" ? "dahoe" : "map",
     viewCode: code("region") ?? CHINA,
     focusCode: code("area"),
     detailId: q.get("tea") || null,
@@ -583,12 +584,18 @@ export function TeaMapApp() {
         </main>
       )}
 
+      {view === "dahoe" && !presenting && (
+        <main className="flex-1 lg:min-h-0 lg:overflow-y-auto">
+          <DahoeView />
+        </main>
+      )}
+
       {/* 모임 탭에 있는 동안에도 지도는 그대로 두어 확대·위치를 기억 */}
       <main
         className={cn(
           "flex flex-1 flex-col lg:flex-row",
           presenting ? "min-h-0" : "lg:min-h-0",
-          view === "club" && !presenting && "hidden",
+          view !== "map" && !presenting && "hidden",
         )}
       >
         {/* 지도 */}
@@ -1254,6 +1261,7 @@ function ViewTabs({ view, onView, gatheringCount }: { view: View; onView: (v: Vi
   const tabs = [
     { id: "map" as const, label: "차 지도", icon: MapIcon },
     { id: "club" as const, label: "티끌 모임", icon: Users },
+    { id: "dahoe" as const, label: "다회 일정", icon: CalendarDays },
   ];
   return (
     <div role="tablist" aria-label="화면" className="flex gap-1 max-sm:order-last max-sm:w-full">
