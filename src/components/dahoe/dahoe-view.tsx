@@ -1,8 +1,10 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, CalendarClock, Clock, MapPin, Plane, Repeat, Wallet } from "lucide-react";
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { ArrowUpRight, CalendarClock, Clock, MapPin, Plane, Repeat, Settings2, Wallet } from "lucide-react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { DahoeAccountsDialog } from "@/components/dahoe/dahoe-accounts-dialog";
+import { Button } from "@/components/ui/button";
 import { dateParts } from "@/components/gathering/gathering-utils";
 import {
   DAHOE_ACCOUNTS,
@@ -12,10 +14,12 @@ import {
   DAHOE_TRIPS,
   type DahoeEvent,
 } from "@/data/dahoe";
+import { api } from "@/lib/api";
+import type { DahoeAccount } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 const insta = (id: string) => `https://www.instagram.com/${id}/`;
-const accountName = (id: string) => DAHOE_ACCOUNTS.find((a) => a.id === id)?.name ?? `@${id}`;
+type NameOf = (id: string) => string;
 
 /** 오늘 (YYYY-MM-DD, 이 기기 시간대). 서버 렌더에서는 마지막 확인일 */
 const noSubscribe = () => () => {};
@@ -56,7 +60,16 @@ const shortDate = (d: string) => {
 };
 
 /** 「다회 일정」 탭: 차 계정 인스타그램에서 모은 다회 공지 */
-export function DahoeView() {
+export function DahoeView({ admin }: { admin: boolean }) {
+  // 계정 목록은 저장소에서 (받기 전에는 처음 계정들)
+  const [accounts, setAccounts] = useState<DahoeAccount[]>(DAHOE_ACCOUNTS);
+  const [managing, setManaging] = useState(false);
+  useEffect(() => {
+    api.listDahoeAccounts().then(setAccounts).catch(() => {});
+  }, []);
+  // 목록에서 뺀 계정의 지난 공지도 이름은 보이게
+  const accountName: NameOf = (id) =>
+    accounts.find((a) => a.id === id)?.name ?? DAHOE_ACCOUNTS.find((a) => a.id === id)?.name ?? `@${id}`;
   const today = useSyncExternalStore(noSubscribe, localToday, () => DAHOE_CHECKED_AT);
   const [account, setAccount] = useState<string>("all");
 
@@ -102,7 +115,7 @@ export function DahoeView() {
         <dl className="grid grid-cols-3 gap-px overflow-hidden rounded-lg border bg-border text-center md:min-w-[340px]">
           {[
             ["다가오는 다회", upcoming.length, "개"],
-            ["살펴보는 계정", DAHOE_ACCOUNTS.length, "곳"],
+            ["살펴보는 계정", accounts.length, "곳"],
             ["마지막 확인", `${checked.m}.${checked.d}`, ""],
           ].map(([label, n, unit]) => (
             <div key={label} className="bg-card px-2 py-3">
@@ -117,9 +130,9 @@ export function DahoeView() {
       </header>
 
       {/* 계정 고르기 */}
-      <div className="sticky top-0 z-10 -mx-4 bg-background px-4 py-3 sm:-mx-6 sm:px-6">
-        <div role="tablist" aria-label="계정" className="flex gap-1 overflow-x-auto">
-          {[{ id: "all", name: "전체" }, ...DAHOE_ACCOUNTS].map((a) => (
+      <div className="sticky top-0 z-10 -mx-4 flex items-center gap-2 bg-background px-4 py-3 sm:-mx-6 sm:px-6">
+        <div role="tablist" aria-label="계정" className="flex min-w-0 flex-1 gap-1 overflow-x-auto">
+          {[{ id: "all", name: "전체" }, ...accounts].map((a) => (
             <button
               key={a.id}
               role="tab"
@@ -141,9 +154,26 @@ export function DahoeView() {
             </button>
           ))}
         </div>
+        {admin && (
+          <Button variant="outline" size="sm" className="shrink-0 max-sm:px-2" onClick={() => setManaging(true)} aria-label="다회 계정 관리">
+            <Settings2 /> <span className="max-sm:hidden">계정 관리</span>
+          </Button>
+        )}
       </div>
 
-      {account !== "all" && <AccountNote id={account} />}
+      {admin && (
+        <DahoeAccountsDialog
+          open={managing}
+          onOpenChange={setManaging}
+          accounts={accounts}
+          onChange={(next) => {
+            setAccounts(next);
+            if (account !== "all" && !next.some((a) => a.id === account)) setAccount("all");
+          }}
+        />
+      )}
+
+      {account !== "all" && <AccountNote a={accounts.find((a) => a.id === account)} />}
 
       {/* 다가오는 다회 */}
       {!months.length ? (
@@ -163,7 +193,7 @@ export function DahoeView() {
               <motion.ul layout className="grid gap-4 md:grid-cols-2">
                 <AnimatePresence initial={false} mode="popLayout">
                   {list.map(({ e, next }) => (
-                    <EventCard key={e.id} e={e} next={next} today={today} />
+                    <EventCard key={e.id} e={e} next={next} today={today} accountName={accountName} />
                   ))}
                 </AnimatePresence>
               </motion.ul>
@@ -257,7 +287,7 @@ export function DahoeView() {
         <span className="font-zh text-xs tracking-[0.5em]">一期一會</span>
         <p>이 계정들의 공지를 며칠에 한 번씩 모아요.</p>
         <div className="flex flex-wrap justify-center gap-1.5">
-          {DAHOE_ACCOUNTS.map((a) => (
+          {accounts.map((a) => (
             <a
               key={a.id}
               href={insta(a.id)}
@@ -274,8 +304,7 @@ export function DahoeView() {
   );
 }
 
-function AccountNote({ id }: { id: string }) {
-  const a = DAHOE_ACCOUNTS.find((x) => x.id === id);
+function AccountNote({ a }: { a?: DahoeAccount }) {
   if (!a) return null;
   return (
     <p className="mt-2 flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
@@ -293,7 +322,7 @@ const STATUS: Record<NonNullable<DahoeEvent["status"]>, { label: string; classNa
   waitlist: { label: "마감 · 대기 신청", className: "bg-muted text-muted-foreground" },
 };
 
-function EventCard({ e, next, today }: { e: DahoeEvent; next: string; today: string }) {
+function EventCard({ e, next, today, accountName }: { e: DahoeEvent; next: string; today: string; accountName: NameOf }) {
   const undated = !e.dates.length;
   const p = dateParts(next);
   const status = e.status ? STATUS[e.status] : null;

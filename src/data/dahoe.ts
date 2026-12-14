@@ -1,15 +1,11 @@
 /**
  * 「다회 일정」 탭 데이터: 차 계정 인스타그램에서 모은 다회 공지.
  * `/dahoe` 스킬(.claude/skills/dahoe)이 새 게시물을 읽고 이 파일을 고칩니다.
+ * 살펴보는 계정 목록은 저장소(dahoe_accounts)에 있고, 화면에서 관리자가 더하거나 뺄 수 있습니다.
  * 날짜가 지난 다회는 화면에서 자동으로 「지난 다회」로 내려갑니다.
  */
 
-/** 다회 일정을 모으는 인스타그램 계정 */
-export interface DahoeAccount {
-  id: string; // 인스타그램 계정 (@ 없이)
-  name: string; // 보여 줄 이름
-  note?: string;
-}
+import type { DahoeAccount } from "@/lib/types";
 
 export interface DahoeEvent {
   id: string;
@@ -55,10 +51,11 @@ export interface DahoeTrip {
 /** 마지막으로 계정들을 확인한 날 */
 export const DAHOE_CHECKED_AT = "2026-12-14";
 
+/** 처음 살펴보던 계정들: 저장소가 비었거나 테이블이 아직 없을 때 쓰고, 화면이 계정 목록을 받기 전에도 보여 줌 */
 export const DAHOE_ACCOUNTS: DahoeAccount[] = [
   { id: "donggak_", name: "동각", note: "용산 · 무이암차·자사호 · 다회 신청은 네이버 예약" },
   { id: "lamgaheun", name: "람가헌", note: "보이차 · 차그램 수업(목·토)" },
-  { id: "tea_hojin", name: "호진" },
+  { id: "tea_hojin", name: "호진", note: "" },
   { id: "tea_mate_diary", name: "티메이트", note: "입문자 퇴근茶다회" },
   { id: "laoshanghai_official", name: "라오상하이", note: "논현·신촌 · 수요 아침茶 다회, 특별다회, 차산지 여행" },
   { id: "soon_saem", name: "순샘", note: "여주 다루 · 매달 초 일정표 고정 게시물" },

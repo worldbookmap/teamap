@@ -120,3 +120,13 @@ export interface Gathering {
 }
 
 export type GatheringInput = Omit<Gathering, "id" | "created_at" | "updated_at">;
+
+/** 「다회 일정」 탭에서 다회 공지를 모으는 인스타그램 계정 */
+export interface DahoeAccount {
+  id: string; // 인스타그램 계정 (@ 없이, 소문자)
+  name: string; // 보여 줄 이름 (가게·팽주)
+  note: string; // 위치·주력 차 등 한 줄 (없으면 "")
+  created_at?: string;
+}
+
+export type DahoeAccountInput = Omit<DahoeAccount, "created_at">;

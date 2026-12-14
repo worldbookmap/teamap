@@ -1,5 +1,6 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import type { Gathering, GatheringInput, RegionMap, RegionMapInput, Tasting, TastingInput, Tea, TeaInput } from "../types";
+import type { DahoeAccount, DahoeAccountInput, Gathering, GatheringInput, RegionMap, RegionMapInput, Tasting, TastingInput, Tea, TeaInput } from "../types";
+import { DAHOE_ACCOUNTS } from "@/data/dahoe";
 import { extOf } from "./local";
 import { MissingTableError, type TeaStore } from "./types";
 
@@ -14,6 +15,8 @@ const MAPS = "region_maps";
 const MAPS_MIGRATION = "supabase/migrations/20261028030000_region_maps.sql";
 const GATHERINGS = "gatherings";
 const GATHERINGS_MIGRATION = "supabase/migrations/20261109010000_gatherings.sql";
+const DAHOE_ACCOUNTS_TABLE = "dahoe_accounts";
+const DAHOE_ACCOUNTS_MIGRATION = "supabase/migrations/20261214000000_dahoe_accounts.sql";
 
 let client: SupabaseClient | null = null;
 
@@ -26,6 +29,9 @@ function db() {
 }
 
 function check<T>({ data, error }: { data: T; error: { message: string; code?: string } | null }): T {
+  if (error?.code === "PGRST205" && error.message.includes(DAHOE_ACCOUNTS_TABLE)) {
+    throw new MissingTableError(`${DAHOE_ACCOUNTS_TABLE} 테이블`, DAHOE_ACCOUNTS_MIGRATION);
+  }
   if (error?.code === "PGRST205" && error.message.includes(GATHERINGS)) {
     throw new MissingTableError(`${GATHERINGS} 테이블`, GATHERINGS_MIGRATION);
   }
@@ -212,6 +218,22 @@ export const supabaseStore: TeaStore = {
 
   async removeGathering(id) {
     const rows = check(await db().from(GATHERINGS).delete().eq("id", id).select("id")) as { id: string }[];
+    return rows.length > 0;
+  },
+
+  async listDahoeAccounts() {
+    const res = await db().from(DAHOE_ACCOUNTS_TABLE).select("*").order("created_at", { ascending: true });
+    // 마이그레이션 전에는 처음 계정들로 보여 줌 (추가·삭제할 때 안내)
+    if (res.error?.code === "PGRST205") return DAHOE_ACCOUNTS.map((a) => ({ ...a }));
+    return check(res) as DahoeAccount[];
+  },
+
+  async addDahoeAccount(input: DahoeAccountInput) {
+    return check(await db().from(DAHOE_ACCOUNTS_TABLE).upsert(input, { onConflict: "id" }).select().single()) as DahoeAccount;
+  },
+
+  async removeDahoeAccount(id) {
+    const rows = check(await db().from(DAHOE_ACCOUNTS_TABLE).delete().eq("id", id).select("id")) as { id: string }[];
     return rows.length > 0;
   },
 

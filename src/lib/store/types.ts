@@ -1,4 +1,4 @@
-import type { Gathering, GatheringInput, RegionMap, RegionMapInput, Tasting, TastingInput, Tea, TeaInput } from "../types";
+import type { DahoeAccount, DahoeAccountInput, Gathering, GatheringInput, RegionMap, RegionMapInput, Tasting, TastingInput, Tea, TeaInput } from "../types";
 
 export interface TeaStore {
   kind: "local" | "supabase";
@@ -27,6 +27,12 @@ export interface TeaStore {
   createGathering(input: GatheringInput): Promise<Gathering>;
   updateGathering(id: string, input: Partial<GatheringInput>): Promise<Gathering | null>;
   removeGathering(id: string): Promise<boolean>;
+
+  /** 「다회 일정」에서 살펴보는 인스타그램 계정 (추가한 순서) */
+  listDahoeAccounts(): Promise<DahoeAccount[]>;
+  /** 이미 있는 계정이면 이름·메모를 고침 */
+  addDahoeAccount(input: DahoeAccountInput): Promise<DahoeAccount>;
+  removeDahoeAccount(id: string): Promise<boolean>;
 
   /**
    * 브라우저에서 저장소로 바로 올릴 수 있는 일회용 주소 (Vercel 의 4.5MB 요청 제한을 피함).

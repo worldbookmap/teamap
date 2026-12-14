@@ -1,4 +1,4 @@
-import type { Gathering, GatheringInput, RegionMap, RegionMapInput, Tasting, TastingInput, Tea, TeaInput } from "./types";
+import type { DahoeAccount, DahoeAccountInput, Gathering, GatheringInput, RegionMap, RegionMapInput, Tasting, TastingInput, Tea, TeaInput } from "./types";
 
 async function request<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(url, init);
@@ -54,6 +54,9 @@ export const api = {
   createGathering: (input: GatheringInput) => request<Gathering>("/api/gatherings", json("POST", input)),
   updateGathering: (id: string, input: Partial<GatheringInput>) => request<Gathering>(`/api/gatherings/${id}`, json("PATCH", input)),
   deleteGathering: (id: string) => request<void>(`/api/gatherings/${id}`, { method: "DELETE" }),
+  listDahoeAccounts: () => request<DahoeAccount[]>("/api/dahoe-accounts", { cache: "no-store" }),
+  addDahoeAccount: (input: Partial<DahoeAccountInput> & { id: string }) => request<DahoeAccount>("/api/dahoe-accounts", json("POST", input)),
+  removeDahoeAccount: (id: string) => request<void>(`/api/dahoe-accounts/${encodeURIComponent(id)}`, { method: "DELETE" }),
   me: () => request<{ admin: boolean; authDisabled: boolean; store: "local" | "supabase" }>("/api/auth/me", { cache: "no-store" }),
   login: (password: string) => request<{ admin: boolean }>("/api/auth/login", json("POST", { password })),
   logout: () => request<{ admin: boolean }>("/api/auth/logout", { method: "POST" }),

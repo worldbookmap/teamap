@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import type { Gathering, GatheringInput, RegionMap, RegionMapInput, Tasting, TastingInput, Tea, TeaInput } from "../types";
+import type { DahoeAccount, DahoeAccountInput, Gathering, GatheringInput, RegionMap, RegionMapInput, Tasting, TastingInput, Tea, TeaInput } from "../types";
+import { DAHOE_ACCOUNTS } from "@/data/dahoe";
 import { buildSeedTeas } from "./seed";
 import type { TeaStore } from "./types";
 
@@ -11,6 +12,7 @@ const DB_FILE = path.join(DATA_DIR, "teas.json");
 const TASTING_FILE = path.join(DATA_DIR, "tastings.json");
 const MAP_FILE = path.join(DATA_DIR, "region-maps.json");
 const GATHERING_FILE = path.join(DATA_DIR, "gatherings.json");
+const DAHOE_ACCOUNT_FILE = path.join(DATA_DIR, "dahoe-accounts.json");
 
 let queue: Promise<unknown> = Promise.resolve();
 /** 파일 쓰기가 겹치지 않도록 순서대로 실행 */
@@ -60,6 +62,15 @@ async function readList<T>(file: string): Promise<T[]> {
 const readTastings = () => readList<Tasting>(TASTING_FILE);
 const readMaps = () => readList<RegionMap>(MAP_FILE);
 const readGatherings = () => readList<Gathering>(GATHERING_FILE);
+/** 파일이 없으면 처음 계정들로 시작 */
+async function readDahoeAccounts(): Promise<DahoeAccount[]> {
+  try {
+    return JSON.parse(await fs.readFile(DAHOE_ACCOUNT_FILE, "utf8"));
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code !== "ENOENT") throw e;
+    return DAHOE_ACCOUNTS.map((a) => ({ ...a }));
+  }
+}
 
 const byHeldDesc = (a: Gathering, b: Gathering) =>
   b.held_on.localeCompare(a.held_on) || b.time.localeCompare(a.time) || b.created_at.localeCompare(a.created_at);
@@ -201,6 +212,28 @@ export const localStore: TeaStore = {
       const next = list.filter((g) => g.id !== id);
       if (next.length === list.length) return false;
       await writeJson(GATHERING_FILE, next);
+      return true;
+    }),
+
+  listDahoeAccounts: () => serial(readDahoeAccounts),
+
+  addDahoeAccount: (input: DahoeAccountInput) =>
+    serial(async () => {
+      const list = await readDahoeAccounts();
+      const i = list.findIndex((a) => a.id === input.id);
+      const a: DahoeAccount = { ...list[i], ...input, created_at: list[i]?.created_at ?? new Date().toISOString() };
+      if (i < 0) list.push(a);
+      else list[i] = a;
+      await writeJson(DAHOE_ACCOUNT_FILE, list);
+      return a;
+    }),
+
+  removeDahoeAccount: (id) =>
+    serial(async () => {
+      const list = await readDahoeAccounts();
+      const next = list.filter((a) => a.id !== id);
+      if (next.length === list.length) return false;
+      await writeJson(DAHOE_ACCOUNT_FILE, next);
       return true;
     }),
 

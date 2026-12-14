@@ -586,7 +586,7 @@ export function TeaMapApp() {
 
       {view === "dahoe" && !presenting && (
         <main className="flex-1 lg:min-h-0 lg:overflow-y-auto">
-          <DahoeView />
+          <DahoeView admin={admin} />
         </main>
       )}
 

@@ -1,12 +1,13 @@
 ---
 name: dahoe
-description: 차 계정 인스타그램의 새 게시물을 읽어 앱의 「다회 일정」 탭 데이터(src/data/dahoe.ts)를 갱신하고 main 에 푸시한다. "다회 일정 정리", "다회 업데이트", "/dahoe", "/dahoe add 계정", "/dahoe remove 계정" 처럼 요청할 때 쓴다.
+description: 차 계정 인스타그램의 새 게시물을 읽어 앱의 「다회 일정」 탭 데이터(src/data/dahoe.ts)를 갱신하고 main 에 푸시한다. 계정 목록은 웹 화면(관리자)이나 npm run dahoe:accounts 로 관리한다. "다회 일정 정리", "다회 업데이트", "/dahoe", "/dahoe add 계정", "/dahoe remove 계정" 처럼 요청할 때 쓴다.
 ---
 
 # 다회 일정 갱신
 
-- `src/data/dahoe.ts`: 앱 「다회 일정」 탭이 그리는 데이터이고, 이 스킬이 고치는 유일한 앱 파일이다.
-  - `DAHOE_ACCOUNTS`: 살펴볼 계정 목록. 탭의 계정 필터와 맨 아래 계정 목록도 여기서 나온다.
+- **살펴볼 계정 목록은 저장소(Supabase `dahoe_accounts` 테이블, 로컬이면 `.data/dahoe-accounts.json`)에 있다.** 관리자는 웹의 「다회 일정」 탭 → 「계정 관리」에서 계정을 더하거나 뺀다. 스킬은 `npm run -s dahoe:accounts` 로 목록(JSON)을 읽는다. 테이블이 아직 없으면 처음 계정들(`DAHOE_ACCOUNTS`)이 나오고, 이때는 사용자에게 `supabase/migrations/20261214000000_dahoe_accounts.sql` 을 실행해 달라고 알린다.
+- `src/data/dahoe.ts`: 앱 「다회 일정」 탭이 그리는 다회 데이터이고, 이 스킬이 고치는 유일한 앱 파일이다.
+  - `DAHOE_ACCOUNTS`: 처음 계정들. 테이블이 없을 때만 쓰는 기본값이라 갱신할 때 고치지 않는다.
   - `DAHOE_EVENTS`: 다회 하나에 항목 하나. 지난 다회는 화면이 알아서 「지난 다회」로 내린다.
   - `DAHOE_REGULARS`: 매주·매달 열리는 모임
   - `DAHOE_TRIPS`: 차산지 여행
@@ -15,15 +16,16 @@ description: 차 계정 인스타그램의 새 게시물을 읽어 앱의 「다
 
 ## 인자
 
-- `add <계정>`: 앞의 @ 는 떼고 `DAHOE_ACCOUNTS` 에 추가한다. 프로필을 열어 소개 글을 보고 `name`(가게·팽주 이름)과 `note`(위치·주력 차 한 줄)를 적는다. 그다음 그 계정만 최근 30일치를 확인한다.
-- `remove <계정>`: `DAHOE_ACCOUNTS` 와 state.json 에서 뺀다. 그 계정의 `DAHOE_EVENTS`·`DAHOE_REGULARS`·`DAHOE_TRIPS` 항목도 지운다. 다만 다른 계정이 함께 올린 공지(`with`)는 남긴다.
+- `add <계정>`: 프로필을 열어 소개 글을 보고 이름(가게·팽주)과 메모(위치·주력 차 한 줄)를 정한다. 그다음 `npm run -s dahoe:accounts -- add <계정> "<이름>" "<메모>"` 로 더하고, 그 계정만 최근 30일치를 확인한다.
+- `remove <계정>`: `npm run -s dahoe:accounts -- remove <계정>` 으로 빼고 state.json 에서도 지운다. 그 계정의 `DAHOE_EVENTS`·`DAHOE_REGULARS`·`DAHOE_TRIPS` 항목도 지운다. 다만 다른 계정이 함께 올린 공지(`with`)는 남긴다.
 - 인자가 없으면 모든 계정을 갱신한다.
 
 ## 진행 순서
 
 1. Claude in Chrome 을 쓴다. 사용자 Chrome 에 인스타그램이 로그인되어 있어야 한다. 로그인 화면이 뜨면 멈추고 사용자에게 로그인해 달라고 한다. 로그인을 대신 하지는 않는다. 새 탭을 하나 열어 쓴다.
 2. **인스타그램 내부 API(`/api/v1/...`, graphql)는 fetch 하지 않는다.** 권한 검사에서 막혔다. 평범하게 페이지를 열고, 열린 페이지의 DOM 만 읽는다.
-3. 계정마다 `https://www.instagram.com/<계정>/` 을 열고 그리드의 게시물 링크를 모은다.
+3. `npm run -s dahoe:accounts` 로 계정 목록을 읽는다. 웹에서 새로 더한 계정은 state.json 에 없으니 최근 30일치를 본다. 웹에서 뺀 계정은 state.json 에서 지운다. 그 계정의 지난 공지는 그대로 두어도 된다.
+   계정마다 `https://www.instagram.com/<계정>/` 을 열고 그리드의 게시물 링크를 모은다.
    ```js
    await new Promise(r=>setTimeout(r,1500)); [...new Set([...document.querySelectorAll('main a[href*="/p/"], main a[href*="/reel/"]')].map(a=>a.getAttribute('href')))].slice(0,15).join(' ')
    ```
