@@ -41,6 +41,9 @@ function nextDate(e: DahoeEvent, today: string): string | null {
 }
 const lastDate = (e: DahoeEvent) => e.dates.at(-1) ?? e.until ?? "";
 
+/** 같은 날 다회의 순서: "오전"·"오후"처럼 시각 없이 적은 것도 그 무렵으로 */
+const timeKey = (t?: string) => (!t ? "" : t.startsWith("오전") ? "09:00" : t.startsWith("오후") ? "13:00" : t);
+
 function dday(date: string, today: string) {
   const n = daysBetween(today, date);
   return n === 0 ? "오늘" : n === 1 ? "내일" : `D-${n}`;
@@ -62,7 +65,7 @@ export function DahoeView() {
     const upcoming = mine
       .map((e) => ({ e, next: nextDate(e, today) }))
       .filter((x): x is { e: DahoeEvent; next: string } => !!x.next)
-      .sort((a, b) => a.next.localeCompare(b.next) || (a.e.time ?? "").localeCompare(b.e.time ?? ""));
+      .sort((a, b) => a.next.localeCompare(b.next) || timeKey(a.e.time).localeCompare(timeKey(b.e.time)));
     const past = mine
       .filter((e) => !nextDate(e, today))
       .sort((a, b) => lastDate(b).localeCompare(lastDate(a)));
