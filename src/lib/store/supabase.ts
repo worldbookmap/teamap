@@ -1,5 +1,5 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import type { DahoeAccount, DahoeAccountInput, DahoeRun, Gathering, GatheringInput, RegionMap, RegionMapInput, Tasting, TastingInput, Tea, TeaInput } from "../types";
+import type { DahoeAccount, DahoeAccountInput, Gathering, GatheringInput, RegionMap, RegionMapInput, Tasting, TastingInput, Tea, TeaInput } from "../types";
 import { DAHOE_ACCOUNTS } from "@/data/dahoe";
 import { extOf } from "./local";
 import { MissingTableError, type TeaStore } from "./types";
@@ -17,8 +17,6 @@ const GATHERINGS = "gatherings";
 const GATHERINGS_MIGRATION = "supabase/migrations/20261109010000_gatherings.sql";
 const DAHOE_ACCOUNTS_TABLE = "dahoe_accounts";
 const DAHOE_ACCOUNTS_MIGRATION = "supabase/migrations/20261214000000_dahoe_accounts.sql";
-const DAHOE_RUNS = "dahoe_runs";
-const DAHOE_RUNS_MIGRATION = "supabase/migrations/20261219000000_dahoe_runs.sql";
 
 let client: SupabaseClient | null = null;
 
@@ -31,9 +29,6 @@ function db() {
 }
 
 function check<T>({ data, error }: { data: T; error: { message: string; code?: string } | null }): T {
-  if (error?.code === "PGRST205" && error.message.includes(DAHOE_RUNS)) {
-    throw new MissingTableError(`${DAHOE_RUNS} 테이블`, DAHOE_RUNS_MIGRATION);
-  }
   if (error?.code === "PGRST205" && error.message.includes(DAHOE_ACCOUNTS_TABLE)) {
     throw new MissingTableError(`${DAHOE_ACCOUNTS_TABLE} 테이블`, DAHOE_ACCOUNTS_MIGRATION);
   }
@@ -240,20 +235,6 @@ export const supabaseStore: TeaStore = {
   async removeDahoeAccount(id) {
     const rows = check(await db().from(DAHOE_ACCOUNTS_TABLE).delete().eq("id", id).select("id")) as { id: string }[];
     return rows.length > 0;
-  },
-
-  async listDahoeRuns(limit = 5) {
-    const res = await db().from(DAHOE_RUNS).select("*").order("requested_at", { ascending: false }).limit(limit);
-    if (res.error?.code === "PGRST205") return [];
-    return check(res) as DahoeRun[];
-  },
-
-  async requestDahoeRun() {
-    const open = check(
-      await db().from(DAHOE_RUNS).select("*").in("status", ["requested", "running"]).order("requested_at", { ascending: false }).limit(1),
-    ) as DahoeRun[];
-    if (open[0]) return open[0];
-    return check(await db().from(DAHOE_RUNS).insert({ trigger: "manual", status: "requested" }).select().single()) as DahoeRun;
   },
 
   async signUpload(file) {

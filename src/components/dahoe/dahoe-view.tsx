@@ -4,7 +4,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, CalendarClock, Clock, MapPin, Plane, Repeat, Settings2, Wallet } from "lucide-react";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { DahoeAccountsDialog } from "@/components/dahoe/dahoe-accounts-dialog";
-import { DahoeRunStatus } from "@/components/dahoe/dahoe-run-status";
 import { Button } from "@/components/ui/button";
 import { dateParts } from "@/components/gathering/gathering-utils";
 import {
@@ -129,8 +128,6 @@ export function DahoeView({ admin }: { admin: boolean }) {
           ))}
         </dl>
       </header>
-
-      {admin && <DahoeRunStatus />}
 
       {/* 계정 고르기 */}
       <div className="sticky top-0 z-10 -mx-4 flex items-center gap-2 bg-background px-4 py-3 sm:-mx-6 sm:px-6">

@@ -23,8 +23,3 @@ export function parseDahoeAccountInput(body: unknown): { ok: true; value: DahoeA
   const text = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
   return { ok: true, value: { id, name: text(b.name, 40) || id, note: text(b.note, 120) } };
 }
-
-/** 자동 갱신 일정: 월·수·금 (한국 시간) 이 시각 이후 첫 확인 때 */
-export const DAHOE_SCHEDULE_DAYS = ["Mon", "Wed", "Fri"] as const;
-export const DAHOE_SCHEDULE_HOUR = 9;
-export const DAHOE_SCHEDULE_LABEL = "월·수·금 오전 9시";

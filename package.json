@@ -17,8 +17,7 @@
     "typecheck": "tsc --noEmit",
     "towns:build": "node scripts/build-towns.mjs",
     "towns:points": "node scripts/build-town-points.mjs",
-    "dahoe:accounts": "tsx --env-file-if-exists=.env.local --tsconfig tsconfig.json scripts/dahoe-accounts.mts",
-    "dahoe:run": "tsx --env-file-if-exists=.env.local --tsconfig tsconfig.json scripts/dahoe-runner.mts"
+    "dahoe:accounts": "tsx --env-file-if-exists=.env.local --tsconfig tsconfig.json scripts/dahoe-accounts.mts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.118.0",
