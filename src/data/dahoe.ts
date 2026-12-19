@@ -49,7 +49,7 @@ export interface DahoeTrip {
 }
 
 /** 마지막으로 계정들을 확인한 날 */
-export const DAHOE_CHECKED_AT = "2026-12-14";
+export const DAHOE_CHECKED_AT = "2026-12-19";
 
 /** 처음 살펴보던 계정들: 저장소가 비었거나 테이블이 아직 없을 때 쓰고, 화면이 계정 목록을 받기 전에도 보여 줌 */
 export const DAHOE_ACCOUNTS: DahoeAccount[] = [
@@ -172,6 +172,20 @@ export const DAHOE_EVENTS: DahoeEvent[] = [
     source: "https://www.instagram.com/p/DgU3Vk-AX5B/",
   },
   {
+    id: "teamate-sam-ep07-1221",
+    dates: ["2026-12-21"],
+    time: "19:00–21:00",
+    title: "취향의 샘 EP.07 「오만과 편견」",
+    detail: "소설 「오만과 편견」 이야기와 함께하는 테마 다회 · 금훤, 서요량다원 동방미인, 주씨차창 정산소종, 루피시아 캐롤, 포트넘앤메이슨 남산블렌드 · 팽주 샘",
+    account: "tea_mate_diary",
+    place: LAO_NONHYEON,
+    address: LAO_NONHYEON_ADDR,
+    fee: "2만 원",
+    apply: "@tea_mate_diary 프로필 링크",
+    status: "closed",
+    source: "https://www.instagram.com/p/Dg6-aIKOH7P/",
+  },
+  {
     id: "lao-taiwan-nonhyeon-a",
     dates: ["2026-12-27"],
     time: "11:00–13:00 (A반)",
@@ -196,6 +210,20 @@ export const DAHOE_EVENTS: DahoeEvent[] = [
     fee: "3.5만 원",
     apply: "DM",
     source: "https://www.instagram.com/p/DgwKmAQT_QX/",
+  },
+  {
+    id: "sol-taiwan-cert-0115",
+    dates: ["2027-01-15", "2027-01-22"],
+    time: "11:00–18:00",
+    title: "대만특색차 국제증서반 (2회차 클래스)",
+    detail: "대만 농업부 차개장(TBRS) 주관 과정 · 대만차 산업·산지·우리는 법 12시간 강의, 한국어 진행 · 자격시험과 현지 다원 견학은 따로",
+    account: "laoshanghai_official",
+    with: "soltea_time",
+    place: LAO_NONHYEON,
+    address: LAO_NONHYEON_ADDR,
+    fee: "50만 원",
+    apply: "@soltea_time 프로필 링크 구글폼",
+    source: "https://www.instagram.com/p/Dg8-i8gAVtj/",
   },
   {
     id: "donggak-yearend",
@@ -259,15 +287,6 @@ export const DAHOE_EVENTS: DahoeEvent[] = [
     fee: "2만 원",
     status: "closed",
     source: "https://www.instagram.com/p/DgcbyLKurCT/",
-  },
-  {
-    id: "lamgaheun-21",
-    dates: ["2026-12-04"],
-    time: "14:00–17:30",
-    title: "람가헌 21주년 송년차회",
-    account: "lamgaheun",
-    place: "람가헌",
-    source: "https://www.instagram.com/p/Dgi-skpkiFX/",
   },
 ];
 
