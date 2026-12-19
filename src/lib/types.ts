@@ -130,3 +130,15 @@ export interface DahoeAccount {
 }
 
 export type DahoeAccountInput = Omit<DahoeAccount, "created_at">;
+
+/** 다회 일정 갱신 한 번 (자동 일정이나 관리자의 「지금 갱신」). 맥의 scripts/dahoe-runner.mts 가 실행합니다 */
+export interface DahoeRun {
+  id: string;
+  trigger: "manual" | "schedule";
+  status: "requested" | "running" | "done" | "failed";
+  requested_at: string;
+  started_at: string | null;
+  finished_at: string | null;
+  /** 마친 뒤 결과 요약이나 실패 이유 */
+  message: string;
+}

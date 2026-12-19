@@ -1,4 +1,4 @@
-import type { DahoeAccount, DahoeAccountInput, Gathering, GatheringInput, RegionMap, RegionMapInput, Tasting, TastingInput, Tea, TeaInput } from "../types";
+import type { DahoeAccount, DahoeAccountInput, DahoeRun, Gathering, GatheringInput, RegionMap, RegionMapInput, Tasting, TastingInput, Tea, TeaInput } from "../types";
 
 export interface TeaStore {
   kind: "local" | "supabase";
@@ -33,6 +33,11 @@ export interface TeaStore {
   /** 이미 있는 계정이면 이름·메모를 고침 */
   addDahoeAccount(input: DahoeAccountInput): Promise<DahoeAccount>;
   removeDahoeAccount(id: string): Promise<boolean>;
+
+  /** 다회 일정 갱신 기록 (최근 순). 테이블이 없으면 [] */
+  listDahoeRuns(limit?: number): Promise<DahoeRun[]>;
+  /** 「지금 갱신」 요청. 이미 기다리거나 도는 갱신이 있으면 그것을 돌려줌 */
+  requestDahoeRun(): Promise<DahoeRun>;
 
   /**
    * 브라우저에서 저장소로 바로 올릴 수 있는 일회용 주소 (Vercel 의 4.5MB 요청 제한을 피함).

@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import type { DahoeAccount, DahoeAccountInput, Gathering, GatheringInput, RegionMap, RegionMapInput, Tasting, TastingInput, Tea, TeaInput } from "../types";
+import type { DahoeAccount, DahoeAccountInput, DahoeRun, Gathering, GatheringInput, RegionMap, RegionMapInput, Tasting, TastingInput, Tea, TeaInput } from "../types";
 import { DAHOE_ACCOUNTS } from "@/data/dahoe";
 import { buildSeedTeas } from "./seed";
 import type { TeaStore } from "./types";
@@ -13,6 +13,8 @@ const TASTING_FILE = path.join(DATA_DIR, "tastings.json");
 const MAP_FILE = path.join(DATA_DIR, "region-maps.json");
 const GATHERING_FILE = path.join(DATA_DIR, "gatherings.json");
 const DAHOE_ACCOUNT_FILE = path.join(DATA_DIR, "dahoe-accounts.json");
+/** scripts/dahoe-runner.mts 도 같은 파일을 씀 */
+export const DAHOE_RUN_FILE = path.join(DATA_DIR, "dahoe-runs.json");
 
 let queue: Promise<unknown> = Promise.resolve();
 /** 파일 쓰기가 겹치지 않도록 순서대로 실행 */
@@ -71,6 +73,16 @@ async function readDahoeAccounts(): Promise<DahoeAccount[]> {
     return DAHOE_ACCOUNTS.map((a) => ({ ...a }));
   }
 }
+
+async function readDahoeRuns(): Promise<DahoeRun[]> {
+  try {
+    return JSON.parse(await fs.readFile(DAHOE_RUN_FILE, "utf8"));
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code !== "ENOENT") throw e;
+    return [];
+  }
+}
+const byRequestedDesc = (a: DahoeRun, b: DahoeRun) => b.requested_at.localeCompare(a.requested_at);
 
 const byHeldDesc = (a: Gathering, b: Gathering) =>
   b.held_on.localeCompare(a.held_on) || b.time.localeCompare(a.time) || b.created_at.localeCompare(a.created_at);
@@ -235,6 +247,26 @@ export const localStore: TeaStore = {
       if (next.length === list.length) return false;
       await writeJson(DAHOE_ACCOUNT_FILE, next);
       return true;
+    }),
+
+  listDahoeRuns: (limit = 5) => serial(async () => (await readDahoeRuns()).sort(byRequestedDesc).slice(0, limit)),
+
+  requestDahoeRun: () =>
+    serial(async () => {
+      const runs = await readDahoeRuns();
+      const open = runs.sort(byRequestedDesc).find((r) => r.status === "requested" || r.status === "running");
+      if (open) return open;
+      const run: DahoeRun = {
+        id: crypto.randomUUID(),
+        trigger: "manual",
+        status: "requested",
+        requested_at: new Date().toISOString(),
+        started_at: null,
+        finished_at: null,
+        message: "",
+      };
+      await writeJson(DAHOE_RUN_FILE, [run, ...runs]);
+      return run;
     }),
 
   // 로컬에서는 서버(/api/upload)를 거쳐 저장

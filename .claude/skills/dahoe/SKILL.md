@@ -14,6 +14,11 @@ description: 차 계정 인스타그램의 새 게시물을 읽어 앱의 「다
   - `DAHOE_CHECKED_AT`: 마지막으로 확인한 날
 - `.claude/skills/dahoe/state.json`: 계정마다 `checkedAt`(마지막 확인 날짜)과 `newestSeen`(그때 본 가장 새 게시물, 고정 게시물 제외)
 
+## 자동 갱신
+
+- 맥의 launchd(`scripts/dahoe-launchd.sh install`)가 10분마다 `npm run dahoe:run`(scripts/dahoe-runner.mts)을 부른다. 월·수·금 오전 9시 이후 첫 확인 때, 또는 관리자가 웹에서 「지금 갱신」을 눌렀을 때 `claude -p /dahoe --chrome` 으로 이 스킬을 돌리고 결과를 `dahoe_runs` 에 남긴다. 기록은 `.cache/dahoe/`.
+- 자동 실행일 때는 물어볼 사람이 없다. 로그인 화면 등으로 막히면 멈추고, 마지막 답에 이유를 한 줄로 적는다. 마지막 답이 웹 화면의 갱신 결과로 보이니 짧게 쓴다.
+
 ## 인자
 
 - `add <계정>`: 프로필을 열어 소개 글을 보고 이름(가게·팽주)과 메모(위치·주력 차 한 줄)를 정한다. 그다음 `npm run -s dahoe:accounts -- add <계정> "<이름>" "<메모>"` 로 더하고, 그 계정만 최근 30일치를 확인한다.
